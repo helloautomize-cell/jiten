@@ -1,0 +1,22 @@
+{
+  "name": "Dr. Jiten Chowdhry",
+  "short_name": "Dr. Chowdhry",
+  "description": "General, laparoscopic and laser proctology surgeon in Mumbai.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F8F6F0",
+  "theme_color": "#0F3B35",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

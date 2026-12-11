@@ -1,0 +1,40 @@
+.sv,.gv,.fv{opacity:0;transition:opacity .7s ease}
+.dw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.5s .15s cubic-bezier(.4,.1,.2,1),opacity .7s}
+.pls{transform-box:fill-box;transform-origin:center;animation:breathe 4s ease-in-out infinite}
+.flk{animation:beam 1s ease-in-out infinite}
+.mv{transition:transform 1.2s cubic-bezier(.3,.8,.2,1)}
+.xs.s0 .sv0,.gsv.g0 .gv0,.lv.f0 .fv0{opacity:1}
+.xs.s0 .sv0.dw,.gsv.g0 .gv0.dw,.lv.f0 .fv0.dw{stroke-dashoffset:0}
+.xs.s1 .sv1,.gsv.g1 .gv1,.lv.f1 .fv1{opacity:1}
+.xs.s1 .sv1.dw,.gsv.g1 .gv1.dw,.lv.f1 .fv1.dw{stroke-dashoffset:0}
+.xs.s2 .sv2,.gsv.g2 .gv2,.lv.f2 .fv2{opacity:1}
+.xs.s2 .sv2.dw,.gsv.g2 .gv2.dw,.lv.f2 .fv2.dw{stroke-dashoffset:0}
+.xs.s3 .sv3,.gsv.g3 .gv3,.lv.f3 .fv3{opacity:1}
+.xs.s3 .sv3.dw,.gsv.g3 .gv3.dw,.lv.f3 .fv3.dw{stroke-dashoffset:0}
+.xs.s4 .sv4,.gsv.g4 .gv4,.lv.f4 .fv4{opacity:1}
+.xs.s4 .sv4.dw,.gsv.g4 .gv4.dw,.lv.f4 .fv4.dw{stroke-dashoffset:0}
+.xs.s5 .sv5,.gsv.g5 .gv5,.lv.f5 .fv5{opacity:1}
+.xs.s5 .sv5.dw,.gsv.g5 .gv5.dw,.lv.f5 .fv5.dw{stroke-dashoffset:0}
+.gviz svg.gsv{width:100%;flex:1;min-height:300px}.gtabs.n2{grid-template-columns:1fr 1fr}.gtabs.n3{grid-template-columns:repeat(3,minmax(0,1fr))}.gviz .gnum{font-size:110px}
+.dv.solo{grid-template-columns:1fr}.qa{background:var(--panel);color:var(--panelInk);border-radius:32px;padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;justify-content:center}.qa h3{color:#fff;font-size:34px;margin:6px 0 10px}.qa p{color:rgba(244,241,230,.8)}
+.hubg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}.hc{grid-column:span 4;background:#fff;border:1px solid var(--line);border-radius:28px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .4s,box-shadow .4s}.hc:hover{transform:translateY(-6px);box-shadow:0 40px 70px -44px rgba(15,59,53,.6)}.hc.big{grid-column:span 6}.hc .ht{position:relative;aspect-ratio:16/10;overflow:hidden;background:#FBF7F2}.hc .ht svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .9s cubic-bezier(.2,.7,.2,1)}.hc:hover .ht svg{transform:scale(1.06)}.hc .hb2{padding:20px 22px 22px}.hc small{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}.hc h3{font-size:30px;margin:6px 0}.hc p{font-size:15px;color:var(--ink2);margin:0}.hgrp{margin:56px 0 18px;display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding-bottom:12px}.hgrp b{font:400 clamp(30px,3vw,40px)/1 var(--disp)}.hgrp span{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+@media(max-width:900px){.hc,.hc.big{grid-column:span 6}}@media(max-width:600px){.hc,.hc.big{grid-column:span 12}}
+
+<style>
+.x0{}
+.gdw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(28px,6vw,96px);align-items:start}
+.gdtoc{position:sticky;top:110px}
+.gdtoc h2{font-size:clamp(34px,3.4vw,48px);margin:10px 0 8px}
+.gdm{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin:0 0 22px}
+.gdtoc ol{list-style:none;margin:0;padding:0;counter-reset:g;border-top:1px solid var(--line)}
+.gdtoc li{counter-increment:g;border-bottom:1px solid var(--line)}
+.gdtoc a{display:flex;gap:14px;padding:12px 0;text-decoration:none;color:var(--ink2);font-weight:600;font-size:15px;transition:color .2s}
+.gdtoc a::before{content:counter(g,decimal-leading-zero);font:500 12px var(--mono);color:var(--accent);padding-top:3px}
+.gdtoc a:hover,.gdtoc a.on{color:var(--ink)}
+.gdart section{scroll-margin-top:110px;padding-bottom:12px}
+.gdart h3{font-size:clamp(28px,2.4vw,34px);margin:0 0 14px}
+.gdart section+section{margin-top:26px;padding-top:30px;border-top:1px solid var(--line)}
+.gdart p{font-size:18px;line-height:1.72;color:#2C3B41;max-width:68ch;margin:0 0 16px}
+.gdart section:first-child p:first-of-type::first-letter{font:400 4.2em/.8 var(--disp);float:left;margin:6px 12px 0 0;color:var(--accent)}
+.gdn{font-size:14.5px!important;color:var(--ink2)!important;background:var(--paper2);border-radius:16px;padding:14px 18px;margin-top:22px!important}
+@media(max-width:900px){.gdw{grid-template-columns:1fr}.gdtoc{position:static}}

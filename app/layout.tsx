@@ -1,0 +1,90 @@
+import type { Metadata, Viewport } from "next";
+import "@fontsource/instrument-serif/400.css";
+import "@fontsource/instrument-serif/400-italic.css";
+import "@fontsource/manrope/400.css";
+import "@fontsource/manrope/500.css";
+import "@fontsource/manrope/600.css";
+import "@fontsource/manrope/700.css";
+import "@fontsource/ibm-plex-mono/500.css";
+import "./globals.css";
+import IconSprite from "@/components/site/IconSprite";
+import SiteHeader from "@/components/site/SiteHeader";
+import SiteFooter from "@/components/site/SiteFooter";
+import ShellScript from "@/components/ShellScript";
+import JsonLd from "@/components/JsonLd";
+import { site } from "@/lib/site-config";
+import { isIndexable } from "@/lib/seo/indexing";
+import { abs } from "@/lib/seo/url";
+import { siteWideGraph } from "@/lib/seo/schema";
+
+const gscVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION;
+const defaultTitle = "Dr. Jiten Chowdhry | General surgeon in Mumbai";
+const defaultDescription =
+  "General, laparoscopic and laser proctology surgeon in Mumbai. Consult Dr. Jiten Chowdhry in Mulund, Bhandup or Ghatkopar, with booking by WhatsApp.";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  title: { default: defaultTitle, template: "%s | Dr. Jiten Chowdhry" },
+  description: defaultDescription,
+  alternates: {
+    canonical: "/",
+    languages: { "en-IN": "/", "x-default": "/" },
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: abs("/"),
+    siteName: site.name,
+    title: defaultTitle,
+    description: defaultDescription,
+    images: [
+      {
+        url: abs("/og/home"),
+        width: 1200,
+        height: 630,
+        alt: "Dr. Jiten Chowdhry, general surgeon in Mumbai",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: defaultTitle,
+    description: defaultDescription,
+    images: [abs("/og/home")],
+  },
+  icons: {
+    icon: [
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: "/icons/apple-touch-icon.png",
+  },
+  manifest: "/manifest.json",
+  robots: isIndexable
+    ? {
+        index: true,
+        follow: true,
+        "max-snippet": -1,
+        "max-image-preview": "large",
+        "max-video-preview": -1,
+      }
+    : "noindex,nofollow",
+  verification: gscVerification ? { google: gscVerification } : undefined,
+};
+
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#0F3B35" };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en-IN" suppressHydrationWarning>
+      <body>
+        <IconSprite />
+        <SiteHeader />
+        <main id="top">{children}</main>
+        <SiteFooter />
+        <ShellScript />
+        <JsonLd graph={siteWideGraph()} />
+      </body>
+    </html>
+  );
+}
