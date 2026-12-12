@@ -82,14 +82,14 @@ export default function DoctorPage() {
             <div><h3>{"Treasurer, "}<em>International Society of Coloproctology</em></h3><p>{"A society of surgeons who treat diseases of the colon, rectum and anus. "}</p></div>
 </div>
           <div className="k-ed rv" style={{ "--d": ".05s" } as CSSProperties}>
-            <div className="mini"><h4>Degrees</h4></div>
+            <div className="mini"><p>Degrees</p></div>
             <div className="deg"><b>MBBS</b><span>Institute of Medical Sciences, BHU</span></div>
             <div className="deg"><b>MS</b><span>General Surgery, IMS-BHU, 1998</span></div>
             <div className="deg"><b>DLS</b><span>{"Diploma in Laparoscopic Surgery "}</span></div>
 </div>
           <div className="k-sm rv" style={{ "--d": ".1s", minHeight: "260px" } as CSSProperties}><img src="/img/dr-smile.jpg" alt="Dr. Jiten Chowdhry smiling" loading="lazy" /><div className="cap"><span>Dr. Jiten Chowdhry</span></div></div>
           <div className="k-fe rv">
-            <div className="mini"><h4>Fellowships · tap to read</h4></div>
+            <div className="mini"><p>Fellowships · tap to read</p></div>
             <div className="fel" id="fel">
               <button type="button"><span className="fc f1">FMAS</span><span className="fc f2">Minimal Access Surgery, 2013</span></button>
               <button type="button"><span className="fc f1">FAIS</span><span className="fc f2">Association of Surgeons of India</span></button>
@@ -103,16 +103,16 @@ export default function DoctorPage() {
             <p style={{ fontSize: "13px", color: "var(--ink2)", margin: "12px 0 0" } as CSSProperties}>{"Full names of each fellowship "}</p>
 </div>
           <div className="k-rg rv" style={{ "--d": ".05s" } as CSSProperties}>
-            <div className="mini"><h4>Medical registration</h4></div>
+            <div className="mini"><p>Medical registration</p></div>
             <b>MMC · 31744</b>
             <p style={{ margin: "0", fontSize: "14.5px", color: "#5B4A00" } as CSSProperties}>{"Registered medical practitioner with the Maharashtra Medical Council."}</p>
 </div>
           <div className="k-ms rv">
-            <div className="mini"><h4>Member of</h4></div>
+            <div className="mini"><p>Member of</p></div>
             <ul><li><i>ASI</i>Association of Surgeons of India</li><li><i>AMASI</i>Association of Minimal Access Surgeons of India</li><li><i>ACRSI</i>Association of Colon and Rectal Surgeons of India</li><li><i>ICS</i>International College of Surgeons</li><li><i>SAWR</i>Society of Abdominal Wall Reconstruction</li><li><i>AMC</i>Association of Medical Consultants, Mumbai</li></ul>
 </div>
           <div className="k-tr rv" style={{ "--d": ".05s" } as CSSProperties}>
-            <div><div className="mini"><h4>Trained at</h4></div><p>{"Surgical years in three of Mumbai's large public hospitals."}</p></div>
+            <div><div className="mini"><p>Trained at</p></div><p>{"Surgical years in three of Mumbai's large public hospitals."}</p></div>
             <div className="h3s">
               <div><svg viewBox="0 0 80 70" fill="none" stroke="#0A7A45" strokeWidth="2" strokeLinejoin="round"><path d="M8 66V30h64v36M4 30l36-24 36 24M20 66V42h12v24M48 42h12v12H48zM34 18h12" /></svg>Tata Memorial</div>
               <div><svg viewBox="0 0 80 70" fill="none" stroke="#0A7A45" strokeWidth="2" strokeLinejoin="round"><path d="M6 66V24h68v42M18 24V12h44v12M34 66V48h12v18M14 34h8v8h-8zM58 34h8v8h-8zM36 30h8M40 26v8" /></svg>KEM</div>

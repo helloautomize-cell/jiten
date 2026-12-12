@@ -80,7 +80,7 @@
 .wc{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-wrap:wrap;gap:8px}.wc li{background:var(--paper2);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px}
 .nt{margin:0;color:var(--ink2);font-size:15px}
 .ck-book{grid-column:span 5;--n:5;background:var(--accent)!important;border-color:var(--accent)!important;color:#fff;text-decoration:none;display:flex!important;align-items:center;gap:16px;transition:background .3s}
-.ck-book:hover{background:#08633A!important}.ck-book>svg{width:34px;height:34px;flex:none}.ck-book small{display:block;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;opacity:.8}.ck-book b{font:400 28px/1.1 var(--disp)}
+.ck-book:hover{background:#08633A!important}.ck-book>svg{width:34px;height:34px;flex:none}.ck-book small{display:block;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#EAF5EE}.ck-book b{font:400 28px/1.1 var(--disp)}
 .ck-book .ar{margin-left:auto;width:22px;height:22px;transition:transform .3s}.ck-book:hover .ar{transform:translateX(5px)}
 .wkh{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:end;margin-bottom:30px}
 .gantt{position:relative;background:#fff;border:1px solid var(--line);border-radius:28px;padding:44px 24px 16px 92px}

@@ -84,7 +84,7 @@
 .k-tr .h3s{display:flex;gap:10px;margin-top:16px;align-items:flex-end}
 .k-tr .h3s div{flex:1;text-align:center;font-size:13.5px;font-weight:600}
 .k-tr svg{width:100%;height:auto;display:block;margin-bottom:6px}
-.mini h4{margin:0 0 6px;font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.mini p{margin:0 0 6px;font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
 /* orbit */
 .orbit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
 .ob{position:relative;aspect-ratio:1/1;max-width:560px;width:100%;margin:0 auto}

@@ -24,7 +24,7 @@ export default function HomePage() {
           <div><b>Day care</b><span>laser and keyhole options, home the same day for many</span></div>
           <div><b>1 surgeon</b><span>who sees you at every visit</span></div>
 </div></div>
-      <div className="mq" aria-label="Credentials">
+      <div className="mq">
         <div className="t">
           <span>MBBS and MS, IMS-BHU, 1998</span><span>Fellowship in Minimal Access Surgery</span><span>FICS (USA)</span><span>FIAGES</span><span>FALS (Hernia)</span><span>Trained at Tata Memorial, KEM and Sion hospitals</span><span>Member, Association of Surgeons of India</span><span>Member, AMASI</span><span>Speaker, WORLDCON 2025, Kochi</span>
           <span aria-hidden="true">MBBS and MS, IMS-BHU, 1998</span><span aria-hidden="true">Fellowship in Minimal Access Surgery</span><span aria-hidden="true">FICS (USA)</span><span aria-hidden="true">FIAGES</span><span aria-hidden="true">FALS (Hernia)</span><span aria-hidden="true">Trained at Tata Memorial, KEM and Sion hospitals</span><span aria-hidden="true">Member, Association of Surgeons of India</span><span aria-hidden="true">Member, AMASI</span><span aria-hidden="true">Speaker, WORLDCON 2025, Kochi</span>
@@ -98,7 +98,7 @@ export default function HomePage() {
               <button role="tab" aria-selected="false" aria-controls="p-fissure" id="t-fissure" data-k="fissure" tabIndex={-1}>Fissure</button>
               <button role="tab" aria-selected="false" aria-controls="p-fistula" id="t-fistula" data-k="fistula" tabIndex={-1}>Fistula</button>
 </div>
-            <div className="meter" aria-label="Typical pattern">
+            <div className="meter" role="img" aria-label="Typical weekly consulting pattern across the three clinics">
               <div><small>Bleeding</small><span data-m="b"><i /><i /><i /></span><em id="mb" /></div>
               <div><small>Pain</small><span data-m="p"><i /><i /><i /></span><em id="mp" /></div>
               <div><small>Discharge</small><span data-m="d"><i /><i /><i /></span><em id="md" /></div>
@@ -135,14 +135,14 @@ export default function HomePage() {
         <div className="cb">
           <div className="c-photo rv"><img src="/img/clinic-exterior.jpg" alt="Entrance of Sigma Hospital in Mulund West with its signboard" id="par" /><div className="cap"><span>Sigma Hospital entrance, Mulund West</span><span>{"Lift access "}</span></div></div>
           <div className="c-hours rv">
-            <div className="mini"><h4>Consulting hours</h4></div>
+            <div className="mini"><p>Consulting hours</p></div>
             <h3 id="hTitle">This week</h3>
             <div className="loc" role="group" aria-label="Clinic" id="locs" />
             <div className="week" id="week" />
             <div className="addr" id="addr" />
 </div>
-          <div className="c-fac rv"><div className="mini"><h4>Under one roof</h4></div><ul><li>Consultation and examination rooms</li><li>Operation theatre with day-care beds</li><li>Endoscopy and colonoscopy</li><li>Ultrasound and lab tests</li><li>Pharmacy</li></ul></div>
-          <div className="c-ph2 rv" style={{ "--d": ".1s" } as CSSProperties}><div className="ph"><svg><use href="#i-cam" /></svg><b>Photo needed</b>Consultation room, daylight, no patients</div></div>
+          <div className="c-fac rv"><div className="mini"><p>Under one roof</p></div><ul><li>Consultation and examination rooms</li><li>Operation theatre with day-care beds</li><li>Endoscopy and colonoscopy</li><li>Ultrasound and lab tests</li><li>Pharmacy</li></ul></div>
+          <div className="c-ph2 rv" style={{ "--d": ".1s" } as CSSProperties}><img src="/img/room-consult2.jpg" alt="The consultation room, one patient at a time" /><div className="cap"><span>The consultation room</span><span>One patient at a time</span></div></div>
           <div className="c-quote rv" style={{ "--d": ".2s" } as CSSProperties}><q>{"“Most patients wait far too long because they feel "}<em>embarrassed</em>. I would rather see you early.”</q><small>{"Dr. Jiten Chowdhry "}</small></div>
 </div>
 </div>
@@ -150,9 +150,9 @@ export default function HomePage() {
     <section className="band" id="doctor">
       <div className="wrap doc">
         <div className="dphoto rv">
-          <div className="pf"><div className="ph"><svg><use href="#i-cam" /></svg><b>Photo needed</b>Dr. Chowdhry at work or in the clinic, natural light, 4:5</div></div>
+          <div className="pf"><img src="/img/ot.jpg" alt="Dr. Chowdhry at work in the operation theatre" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" } as CSSProperties} /></div>
           <div className="sub">
-            <figure><img src="/img/talk-bhu.jpg" alt="Dr. Chowdhry speaking at a Surgical Society of Thane meeting" loading="lazy" /><figcaption>Speaking at BHU</figcaption></figure>
+            <figure><img src="/img/talk-bhu.jpg" alt="Dr. Chowdhry speaking at a Surgical Society of Thane meeting" loading="lazy" /><figcaption>Speaking at a surgical society meeting</figcaption></figure>
             <figure><img src="/img/with-kalam.jpg" alt="Dr. Chowdhry greeting Dr. A. P. J. Abdul Kalam" loading="lazy" /><figcaption>With Dr. A. P. J. Abdul Kalam</figcaption></figure>
 </div>
 </div>
@@ -168,7 +168,7 @@ export default function HomePage() {
             <div><small>Languages</small><b>{"English, Hindi, Marathi"}</b></div>
             <div><small>Consults at</small><b>Bhandup, Mulund, Ghatkopar</b></div>
 </div>
-          <ul className="path" id="path"><span className="ln" /><li className="rv"><b>1998</b><span>MS in General Surgery, Institute of Medical Sciences, Banaras Hindu University</span></li><li className="rv"><b>Mumbai years</b><span>Surgical experience at Tata Memorial, KEM and Sion hospitals</span></li><li className="rv"><b>2013</b><span>Fellowship in Minimal Access Surgery</span></li><li className="rv"><b>1994</b><span>{"Founded Healing Touch, his own clinics for piles, hernia, gastro and vein care"}</span></li><li className="rv"><b>Today</b><span>{"Treasurer of the International Society of Coloproctology, and a regular speaker at national and world congresses"}</span></li></ul>
+          <ul className="path" id="path"><li className="rv"><b>1998</b><span>MS in General Surgery, Institute of Medical Sciences, Banaras Hindu University</span></li><li className="rv"><b>Mumbai years</b><span>Surgical experience at Tata Memorial, KEM and Sion hospitals</span></li><li className="rv"><b>2013</b><span>Fellowship in Minimal Access Surgery</span></li><li className="rv"><b>1994</b><span>{"Founded Healing Touch, his own clinics for piles, hernia, gastro and vein care"}</span></li><li className="rv"><b>Today</b><span>{"Treasurer of the International Society of Coloproctology, and a regular speaker at national and world congresses"}</span></li></ul>
           <a className="btn b2 rv" href="/doctor" style={{ marginTop: "26px" } as CSSProperties}>Read his full story<svg><use href="#i-arrow" /></svg></a>
           <div className="princ rv">
             <div><b>Explain first</b>You should understand your problem before you decide anything.</div>
@@ -184,7 +184,7 @@ export default function HomePage() {
         <div className="rv"><span className="eye">Teaching and recognition</span><h2>{"On the "}<em>podium</em>.</h2></div>
         <div className="nav2"><button type="button" id="prev" aria-label="Previous photo"><svg style={{ transform: "rotate(180deg)" } as CSSProperties}><use href="#i-arrow" /></svg></button><button type="button" id="next" aria-label="Next photo"><svg><use href="#i-arrow" /></svg></button></div>
 </div>
-      <div className="car" id="car" tabIndex={0} aria-label="Photos of talks and awards" />
+      <div className="car" id="car" tabIndex={0} role="region" aria-label="Photos of talks and awards" />
       <div className="dots" id="dots" aria-hidden="true" />
 </section>
     <section className="band" id="plan">
