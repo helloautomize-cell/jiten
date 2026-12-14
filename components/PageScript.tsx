@@ -22,6 +22,8 @@ const loaders: Record<string, () => Promise<{ default: Init }>> = {
   FirstVisitPage: () => import("@/lib/page-scripts/FirstVisitPage"),
   GuidesPage: () => import("@/lib/page-scripts/GuidesPage"),
   FaqPage: () => import("@/lib/page-scripts/FaqPage"),
+  AnswersPage: () => import("@/lib/page-scripts/AnswersPage"),
+  AnswerArticlePage: () => import("@/lib/page-scripts/AnswerArticlePage"),
  
   PrivacyPage: () => import("@/lib/page-scripts/PrivacyPage"),
   TermsPage: () => import("@/lib/page-scripts/TermsPage"),

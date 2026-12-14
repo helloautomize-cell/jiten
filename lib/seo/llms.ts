@@ -1,8 +1,10 @@
 import { site } from "../site-config";
-import { abs } from "./url";
+import { abs, SITE_URL } from "./url";
 import { treatments } from "@/content/seo/treatments";
 import { clinicsFaqs, firstVisitFaqs } from "@/content/seo/faqs";
 import { TREATMENT_CRUMB } from "./schema";
+import { answerArticles, answerPath } from "@/content/seo/answers";
+import { readAnswerMarkdown } from "@/lib/answer-content";
 
 const VIDEOS: { title: string; url: string }[] = [
   { title: "Laser treatment for piles, explained", url: "https://www.youtube.com/watch?v=uUZ8KxRA9cQ" },
@@ -54,6 +56,11 @@ export function llmsTxt(): string {
     `- [Condition finder](${abs("/conditions")}): four short questions that match symptoms to the conditions treated here.`,
     `- [Patient questions](${abs("/faq")}): real questions patients ask, answered plainly and medically reviewed.`,
     `- [Patient guides](${abs("/guides")}): longer plain-language reads.`,
+    `- [Answer pages](${abs("/answers")}): detailed answers about piles surgery, cost, symptoms, laser treatment, recovery and home care.`,
+    "",
+    "## Answer pages",
+    "",
+    ...answerArticles.map((a) => `- [${a.h1}](${abs(answerPath(a.slug))}): ${a.cardText}`),
     "",
     "## About the doctor",
     "",
@@ -167,6 +174,19 @@ export function llmsFullTxt(): string {
       for (const c of t.citations) lines.push(`- ${c.name}: ${c.url}`);
       lines.push("");
     }
+  }
+
+  for (const article of answerArticles) {
+    lines.push(`## Answer page: ${article.h1}`);
+    lines.push("");
+    lines.push(`Canonical page: ${abs(answerPath(article.slug))}`);
+    lines.push(`Published: ${article.publishedAt}. Medically reviewed by Dr. Jiten Chowdhry, MS (General Surgery), MMC Reg. ${site.doctor.regNo}.`);
+    lines.push("");
+    const body = readAnswerMarkdown(article.slug)
+      .replace(/^#\s+.*\n/, "")
+      .replace(/\]\(\//g, `](${SITE_URL}/`);
+    lines.push(body);
+    lines.push("");
   }
 
   lines.push(

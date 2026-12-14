@@ -120,6 +120,48 @@ export const ogPages: Record<string, OgPage> = {
     subtitle: "Careful plain language reads, medically reviewed",
     alt: "Patient guides by Dr. Jiten Chowdhry",
   },
+  answers: {
+    eyebrow: "PATIENT ANSWERS",
+    title: "Answer pages",
+    subtitle: "Plain answers about piles surgery, cost, symptoms, laser treatment and recovery",
+    alt: "Answer pages by Dr. Jiten Chowdhry",
+  },
+  "answers--piles-surgery-needed": {
+    eyebrow: "PILES ANSWER",
+    title: "Do all piles need surgery?",
+    subtitle: "Which grades settle without an operation and when surgery is advised",
+    alt: "Do all piles need surgery? Answer by Dr. Jiten Chowdhry",
+  },
+  "answers--piles-surgery-cost-mumbai": {
+    eyebrow: "PILES ANSWER",
+    title: "Piles surgery cost in Mumbai",
+    subtitle: "Approximate price ranges, insurance questions and how to compare estimates",
+    alt: "Piles surgery cost in Mumbai explained by Dr. Jiten Chowdhry",
+  },
+  "answers--piles-symptoms-bleeding": {
+    eyebrow: "PILES ANSWER",
+    title: "Piles symptoms and bleeding",
+    subtitle: "Usual symptoms, serious warning signs and when bleeding needs examination",
+    alt: "Piles symptoms and serious bleeding explained by Dr. Jiten Chowdhry",
+  },
+  "answers--laser-vs-conventional-piles-surgery": {
+    eyebrow: "PILES ANSWER",
+    title: "Laser vs conventional surgery",
+    subtitle: "Pain, recovery, recurrence, cost and suitability compared plainly",
+    alt: "Laser versus conventional piles surgery explained by Dr. Jiten Chowdhry",
+  },
+  "answers--piles-surgery-recovery-time": {
+    eyebrow: "PILES ANSWER",
+    title: "Recovery after piles surgery",
+    subtitle: "A day-by-day guide to pain, first stool, work, travel and warning signs",
+    alt: "Recovery after piles surgery explained by Dr. Jiten Chowdhry",
+  },
+  "answers--piles-diet-home-care": {
+    eyebrow: "PILES ANSWER",
+    title: "Piles diet and home care",
+    subtitle: "Fibre, water, sitz baths and habits that help, plus when home care is not enough",
+    alt: "Piles diet and home care explained by Dr. Jiten Chowdhry",
+  },
   book: {
     eyebrow: "APPOINTMENTS",
     title: "Book an appointment",

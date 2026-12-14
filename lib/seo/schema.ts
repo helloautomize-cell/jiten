@@ -508,3 +508,37 @@ export function simpleGraph(opts: {
       : []),
   );
 }
+
+export function answerArticleGraph(opts: {
+  path: string;
+  title: string;
+  description: string;
+  publishedAt: string;
+  faqs: PageFaq[];
+  references: string[];
+}): object {
+  const url = abs(opts.path);
+  return graph(
+    webpageNode({
+      url,
+      name: opts.title,
+      description: opts.description,
+      type: "MedicalWebPage",
+      extra: {
+        about: { "@type": "MedicalCondition", name: "Haemorrhoids (piles)" },
+        author: { "@id": IDS.doctor },
+        reviewedBy: { "@id": IDS.doctor },
+        datePublished: opts.publishedAt,
+        dateModified: opts.publishedAt,
+        lastReviewed: opts.publishedAt,
+        ...(opts.references.length ? { citation: opts.references } : {}),
+      },
+    }),
+    faqNode(url, opts.faqs),
+    breadcrumbNode(url, [
+      { name: "Home", url: abs("/") },
+      { name: "Answers", url: abs("/answers") },
+      { name: opts.title },
+    ]),
+  );
+}
