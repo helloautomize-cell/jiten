@@ -10,6 +10,7 @@ import "./globals.css";
 import IconSprite from "@/components/site/IconSprite";
 import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
+import { DesktopQuickActions } from "@/components/site/DesktopQuickActions";
 import ShellScript from "@/components/ShellScript";
 import JsonLd from "@/components/JsonLd";
 import { site } from "@/lib/site-config";
@@ -82,6 +83,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteHeader />
         <main id="top">{children}</main>
         <SiteFooter />
+        <DesktopQuickActions />
         <ShellScript />
         <JsonLd graph={siteWideGraph()} />
       </body>
