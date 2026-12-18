@@ -72,7 +72,7 @@ For an estimate based on your own examination, [book a consultation about piles 
 ## Related reading
 - [Laser versus conventional piles surgery](/answers/laser-vs-conventional-piles-surgery)
 - [Days off work after a piles operation](/answers/piles-surgery-recovery-time)
-- [Is laser surgery really painless?](/answers/laser-vs-conventional-piles-surgery)
+- [Is laser surgery really painless?](/answers/painless-piles-surgery-meaning)
 
 ## References
 1. Davis BR, Lee-Kong SA, Migaly J, Feingold DL, Steele SR. The American Society of Colon and Rectal Surgeons Clinical Practice Guidelines for the Management of Hemorrhoids. Dis Colon Rectum. 2018;61(3):284-292.

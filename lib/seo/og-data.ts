@@ -123,7 +123,7 @@ export const ogPages: Record<string, OgPage> = {
   answers: {
     eyebrow: "PATIENT ANSWERS",
     title: "Answer pages",
-    subtitle: "Plain answers about piles surgery, cost, symptoms, laser treatment and recovery",
+    subtitle: "Plain answers about piles, fissure, fistula, surgery, recovery and home care",
     alt: "Answer pages by Dr. Jiten Chowdhry",
   },
   "answers--piles-surgery-needed": {
@@ -161,6 +161,30 @@ export const ogPages: Record<string, OgPage> = {
     title: "Piles diet and home care",
     subtitle: "Fibre, water, sitz baths and habits that help, plus when home care is not enough",
     alt: "Piles diet and home care explained by Dr. Jiten Chowdhry",
+  },
+  "answers--painless-piles-surgery-meaning": {
+    eyebrow: "PILES ANSWER",
+    title: "What painless piles surgery means",
+    subtitle: "Which techniques hurt less, how pain is controlled and what to ask first",
+    alt: "Painless piles surgery explained by Dr. Jiten Chowdhry",
+  },
+  "answers--piles-fissure-fistula-difference": {
+    eyebrow: "ANORECTAL ANSWER",
+    title: "Piles, fissure or fistula?",
+    subtitle: "How pain, bleeding, swelling and discharge differ, and how diagnosis is confirmed",
+    alt: "Difference between piles, fissure and fistula explained by Dr. Jiten Chowdhry",
+  },
+  "answers--anal-fissure-treatment": {
+    eyebrow: "FISSURE ANSWER",
+    title: "Anal fissure treatment",
+    subtitle: "How fissures heal, when surgery is needed and how recurrence is prevented",
+    alt: "Anal fissure treatment explained by Dr. Jiten Chowdhry",
+  },
+  "answers--laser-surgery-anal-fistula": {
+    eyebrow: "FISTULA ANSWER",
+    title: "Laser surgery for anal fistula",
+    subtitle: "How laser closure works, who it suits and what recovery involves",
+    alt: "Laser surgery for anal fistula explained by Dr. Jiten Chowdhry",
   },
   book: {
     eyebrow: "APPOINTMENTS",

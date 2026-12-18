@@ -74,7 +74,7 @@ If bleeding, a lump or pain has left you unsure whether an operation is needed, 
 - [What piles surgery costs in Mumbai](/answers/piles-surgery-cost-mumbai)
 - [Recovery time after piles surgery](/answers/piles-surgery-recovery-time)
 - [Piles diet and home care](/answers/piles-diet-home-care)
-- [What painless piles surgery means](/answers/laser-vs-conventional-piles-surgery)
+- [What painless piles surgery means](/answers/painless-piles-surgery-meaning)
 
 ## References
 1. Davis BR, Lee-Kong SA, Migaly J, Feingold DL, Steele SR. The American Society of Colon and Rectal Surgeons Clinical Practice Guidelines for the Management of Hemorrhoids. Dis Colon Rectum. 2018;61(3):284-292.

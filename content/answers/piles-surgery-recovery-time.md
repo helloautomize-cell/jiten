@@ -74,7 +74,7 @@ If you have a procedure planned and want to discuss recovery, [book a consultati
 ## Related reading
 - [Do all piles need surgery](/answers/piles-surgery-needed)
 - [How much a piles operation costs](/answers/piles-surgery-cost-mumbai)
-- [What “painless” piles surgery usually means](/answers/laser-vs-conventional-piles-surgery)
+- [What “painless” piles surgery usually means](/answers/painless-piles-surgery-meaning)
 
 ## References
 1. Davis BR, Lee-Kong SA, Migaly J, Feingold DL, Steele SR. The American Society of Colon and Rectal Surgeons Clinical Practice Guidelines for the Management of Hemorrhoids. Dis Colon Rectum. 2018;61(3):284-292.

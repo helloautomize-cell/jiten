@@ -7,6 +7,7 @@ export type AnswerArticle = {
   publishedAt: string;
   category: string;
   icon: string;
+  schemaAbout?: string;
 };
 
 export const answerArticles: AnswerArticle[] = [
@@ -66,16 +67,60 @@ export const answerArticles: AnswerArticle[] = [
     h1: "Can Piles Be Treated at Home? Diet and Habits That Help",
     description: "Learn which foods, fibre, water, sitz baths and toilet habits help piles, what makes them worse, and when home care is not enough.",
     cardText: "Fibre, Indian food choices, sitz baths, toilet habits and the point at which home care stops being enough.",
-    publishedAt: "2026-12-05",
+    publishedAt: "2026-12-07",
     category: "Piles",
     icon: "a-diet",
+  },
+  {
+    slug: "painless-piles-surgery-meaning",
+    title: "What painless piles surgery means",
+    h1: "Is Painless Piles Surgery Really Painless?",
+    description: "Painless piles surgery explained: what the term means, which techniques hurt less, how pain is controlled and what to ask before surgery.",
+    cardText: "What painless really means, which techniques reduce pain, and the questions to ask before choosing surgery.",
+    publishedAt: "2026-12-08",
+    category: "Piles",
+    icon: "a-painless",
+    schemaAbout: "Haemorrhoids (piles)",
+  },
+  {
+    slug: "piles-fissure-fistula-difference",
+    title: "Piles, fissure or fistula difference",
+    h1: "Piles, Fissure or Fistula: How Do I Tell the Difference?",
+    description: "Compare pain, bleeding, swelling and discharge in piles, fissure and fistula, and learn how a surgeon confirms the diagnosis.",
+    cardText: "How bleeding, pain, lumps and discharge differ, and why examination matters when symptoms overlap.",
+    publishedAt: "2026-12-09",
+    category: "Fissure and fistula",
+    icon: "a-compare",
+    schemaAbout: "Haemorrhoids, anal fissure and anal fistula",
+  },
+  {
+    slug: "anal-fissure-treatment",
+    title: "Anal fissure treatment",
+    h1: "How Is an Anal Fissure Treated, and Does It Need Surgery?",
+    description: "Learn how acute and chronic anal fissures are treated, when surgery is needed, what sphincterotomy involves and how to prevent recurrence.",
+    cardText: "How acute fissures heal, when chronic fissures need surgery, and what prevents recurrence.",
+    publishedAt: "2026-12-10",
+    category: "Fissure",
+    icon: "a-fissure-care",
+    schemaAbout: "Anal fissure",
+  },
+  {
+    slug: "laser-surgery-anal-fistula",
+    title: "Laser surgery for anal fistula",
+    h1: "Can an Anal Fistula Be Treated with Laser Surgery?",
+    description: "Laser fistula surgery explained: how it works, which fistulas suit it, success rates, risks, MRI mapping and recovery after treatment.",
+    cardText: "How laser closure works, which fistulas suit it, and what success and recovery realistically look like.",
+    publishedAt: "2026-12-11",
+    category: "Fistula",
+    icon: "a-fistula-laser",
+    schemaAbout: "Anal fistula",
   },
 ];
 
 export const answersHub = {
   path: "/answers",
   title: "Answer pages",
-  description: "Plain-language answers about piles surgery, cost, symptoms, laser treatment, recovery and home care, medically reviewed by Dr. Jiten Chowdhry.",
+  description: "Plain-language answers about piles, fissure, fistula, surgery, cost, symptoms, laser treatment, recovery and home care, reviewed by Dr. Jiten Chowdhry.",
 };
 
 export function answerBySlug(slug: string): AnswerArticle | undefined {

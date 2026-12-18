@@ -49,6 +49,7 @@ export default async function Page({ params }: { params: Params }) {
         publishedAt: article.publishedAt,
         faqs,
         references,
+        about: article.schemaAbout,
       })} />
       <PageScript page="AnswerArticlePage" />
     </>

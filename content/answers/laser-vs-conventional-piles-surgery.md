@@ -60,7 +60,7 @@ Yes. Recurrence after laser treatment is reported, and it is more likely with la
 In experienced hands, laser treatment for piles is generally safe, with low rates of serious complications. Risks include bleeding, pain, swelling, infection, burns to nearby skin and recurrence. Safety depends on patient selection and technique more than on the laser itself.
 
 ### Is laser piles surgery the same as painless piles surgery?
-Not exactly. Painless is only a general description that patients use for any technique with less pain, including laser, stapling and banding. Laser is one specific method, with its own benefits and limits. Our separate page on painless piles surgery explains the terms in detail.
+Not exactly. Painless is only a general description that patients use for any technique with less pain, including laser, stapling and banding. Laser is one specific method, with its own benefits and limits. Our separate page on [what painless piles surgery means](/answers/painless-piles-surgery-meaning) explains the terms in detail.
 
 ### How long does laser piles surgery take?
 The laser part is short, often 15 to 30 minutes, though theatre and anaesthesia time add to this. Most patients go home the same day after a few hours of observation. Your own timeline depends on the anaesthesia and on whether other conditions are treated together.
@@ -74,7 +74,7 @@ If you are weighing laser against conventional surgery, [book a consultation abo
 ## Related reading
 - [Piles operation price ranges](/answers/piles-surgery-cost-mumbai)
 - [What recovery looks like after piles surgery](/answers/piles-surgery-recovery-time)
-- [Pain and painless piles techniques](/answers/laser-vs-conventional-piles-surgery)
+- [Pain and painless piles techniques](/answers/painless-piles-surgery-meaning)
 
 ## References
 1. Davis BR, Lee-Kong SA, Migaly J, Feingold DL, Steele SR. The American Society of Colon and Rectal Surgeons Clinical Practice Guidelines for the Management of Hemorrhoids. Dis Colon Rectum. 2018;61(3):284-292.
