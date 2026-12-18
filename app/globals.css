@@ -621,3 +621,17 @@ html.mopen .mbar,html.mopen .preview{display:none}
 }
 
 @media print{.dqa{display:none!important}}
+/* ── Premium CTA kit (Dec 2026): leaf grow fill, arrow-launch chip, lift ── */
+@keyframes jt-chip{0%{background-position:center}45%{background-position:40px 50%}45.1%{background-position:-40px 50%}100%{background-position:center}}
+body .b1,body .bl{position:relative;overflow:hidden;isolation:isolate;padding-right:8px}
+body .b1::before,body .bl::before{content:"";position:absolute;right:22px;top:50%;width:10px;height:10px;border-radius:50%;z-index:-1;transform:translate(50%,-50%) scale(0);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+body .b1::before{background:var(--panel)}
+body .bl::before{background:var(--leaf)}
+body .b1:hover::before,body .bl:hover::before{transform:translate(50%,-50%) scale(46)}
+body .b1::after,body .bl::after{content:"";flex:none;width:36px;height:36px;border-radius:50%;background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230F3B35' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E");background-size:15px 15px;background-position:center;background-repeat:no-repeat;transform:rotate(-45deg);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+body .b1:hover::after,body .bl:hover::after{transform:rotate(-45deg) scale(1.08);animation:jt-chip .6s cubic-bezier(.65,0,.35,1)}
+body .b1:hover{background:var(--accent);box-shadow:0 0 0 5px rgba(10,122,69,.15),0 18px 34px -14px rgba(10,122,69,.85)}
+body .bl:hover{box-shadow:0 0 0 5px rgba(200,230,120,.25),0 18px 34px -14px rgba(0,0,0,.5)}
+body .b2:hover,body .b3:hover{transform:translateY(-2px)}
+body .btn:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){body .b1:hover::after,body .bl:hover::after{animation:none}}
