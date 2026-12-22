@@ -123,7 +123,7 @@ export const ogPages: Record<string, OgPage> = {
   answers: {
     eyebrow: "PATIENT ANSWERS",
     title: "Answer pages",
-    subtitle: "Plain answers about piles, fissure, fistula, surgery, recovery and home care",
+    subtitle: "Plain answers about piles, fissure, fistula, pilonidal sinus and hernia",
     alt: "Answer pages by Dr. Jiten Chowdhry",
   },
   "answers--piles-surgery-needed": {
@@ -185,6 +185,36 @@ export const ogPages: Record<string, OgPage> = {
     title: "Laser surgery for anal fistula",
     subtitle: "How laser closure works, who it suits and what recovery involves",
     alt: "Laser surgery for anal fistula explained by Dr. Jiten Chowdhry",
+  },
+  "answers--fistula-surgery-cost-mumbai": {
+    eyebrow: "FISTULA ANSWER",
+    title: "Fistula surgery cost in Mumbai",
+    subtitle: "What changes the price, what an MRI adds and how to compare quotes",
+    alt: "Fistula surgery cost in Mumbai explained by Dr. Jiten Chowdhry",
+  },
+  "answers--pilonidal-sinus-surgery-needed": {
+    eyebrow: "PILONIDAL SINUS ANSWER",
+    title: "Does pilonidal sinus need surgery?",
+    subtitle: "When hygiene or drainage is enough, and when an operation is advised",
+    alt: "Pilonidal sinus surgery explained by Dr. Jiten Chowdhry",
+  },
+  "answers--pilonidal-sinus-recurrence": {
+    eyebrow: "PILONIDAL SINUS ANSWER",
+    title: "Can a pilonidal sinus come back?",
+    subtitle: "Recurrence by operation, what raises the risk and how to prevent a return",
+    alt: "Pilonidal sinus recurrence explained by Dr. Jiten Chowdhry",
+  },
+  "answers--hernia-surgery-needed": {
+    eyebrow: "HERNIA ANSWER",
+    title: "Does every hernia need surgery?",
+    subtitle: "Which hernias can be watched, which need repair and which signs are urgent",
+    alt: "Hernia surgery decisions explained by Dr. Jiten Chowdhry",
+  },
+  "answers--hernia-symptoms-diagnosis": {
+    eyebrow: "HERNIA ANSWER",
+    title: "Hernia symptoms and diagnosis",
+    subtitle: "Common signs, how a hernia is diagnosed and which tests help",
+    alt: "Hernia symptoms and diagnosis explained by Dr. Jiten Chowdhry",
   },
   book: {
     eyebrow: "APPOINTMENTS",

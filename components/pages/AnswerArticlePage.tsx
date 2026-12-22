@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import Markdown from "@/components/Markdown";
-import { answerArticles, answerPath, formatAnswerDate, type AnswerArticle } from "@/content/seo/answers";
+import { answerArticles, answerBySlug, answerPath, formatAnswerDate, type AnswerArticle } from "@/content/seo/answers";
 import { answerReadingTime } from "@/lib/answer-content";
 import { site } from "@/lib/site-config";
 
@@ -10,7 +10,9 @@ type Props = {
 };
 
 export default function AnswerArticlePage({ article, markdown }: Props) {
-  const related = answerArticles.filter((item) => item.slug !== article.slug).slice(0, 3);
+  const related = article.related
+    ? article.related.flatMap((slug) => answerBySlug(slug) ?? [])
+    : answerArticles.filter((item) => item.slug !== article.slug).slice(0, 3);
   const readingTime = answerReadingTime(markdown);
 
   return (
@@ -50,7 +52,7 @@ export default function AnswerArticlePage({ article, markdown }: Props) {
         <div className="wrap">
           <div className="sh">
             <div><span className="eye">Keep reading</span><h2>{"More "}<em>answers</em>.</h2></div>
-            <p>The piles questions overlap, so the next useful answer is often only one step away.</p>
+            <p>{article.related ? "These questions" : "The piles questions"} overlap, so the next useful answer is often only one step away.</p>
           </div>
           <div className="ansgrid compact">
             {related.map((item, index) => (

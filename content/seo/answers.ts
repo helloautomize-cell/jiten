@@ -8,6 +8,7 @@ export type AnswerArticle = {
   category: string;
   icon: string;
   schemaAbout?: string;
+  related?: string[];
 };
 
 export const answerArticles: AnswerArticle[] = [
@@ -115,12 +116,72 @@ export const answerArticles: AnswerArticle[] = [
     icon: "a-fistula-laser",
     schemaAbout: "Anal fistula",
   },
+  {
+    slug: "fistula-surgery-cost-mumbai",
+    title: "Fistula surgery cost in Mumbai",
+    h1: "How Much Does Fistula Surgery Cost in Mumbai?",
+    description: "Fistula surgery cost in Mumbai usually ranges from about ₹30,000 to ₹1,50,000. See what changes the price, what MRI adds and how to compare quotes.",
+    cardText: "Approximate Mumbai price ranges by operation, what an MRI adds, and why staged surgery changes the bill.",
+    publishedAt: "2026-12-14",
+    category: "Fistula",
+    icon: "a-fistula-cost",
+    schemaAbout: "Anal fistula",
+    related: ["laser-surgery-anal-fistula", "piles-fissure-fistula-difference", "pilonidal-sinus-recurrence"],
+  },
+  {
+    slug: "pilonidal-sinus-surgery-needed",
+    title: "Does pilonidal sinus need surgery?",
+    h1: "Does Pilonidal Sinus Always Need Surgery?",
+    description: "Does a pilonidal sinus always need surgery? Learn when drainage, hygiene or minimal treatment is enough, and when an operation is advised in Mumbai.",
+    cardText: "When hygiene and hair control are enough, when an abscess needs drainage, and when surgery is advised.",
+    publishedAt: "2026-12-16",
+    category: "Pilonidal sinus",
+    icon: "t-pilonidal",
+    schemaAbout: "Pilonidal sinus",
+    related: ["pilonidal-sinus-recurrence", "fistula-surgery-cost-mumbai", "anal-fissure-treatment"],
+  },
+  {
+    slug: "pilonidal-sinus-recurrence",
+    title: "Can a pilonidal sinus come back?",
+    h1: "Can a Pilonidal Sinus Come Back After Treatment?",
+    description: "Can a pilonidal sinus come back after treatment? See recurrence rates by operation, what raises the risk and how to prevent a return in Mumbai.",
+    cardText: "How recurrence differs by operation, what raises the risk, and the habits that help prevent a return.",
+    publishedAt: "2026-12-18",
+    category: "Pilonidal sinus",
+    icon: "a-pilonidal-return",
+    schemaAbout: "Pilonidal sinus",
+    related: ["pilonidal-sinus-surgery-needed", "laser-surgery-anal-fistula", "fistula-surgery-cost-mumbai"],
+  },
+  {
+    slug: "hernia-surgery-needed",
+    title: "Does every hernia need surgery?",
+    h1: "Does Every Hernia Need Surgery?",
+    description: "Does every hernia need surgery? Learn which groin and navel hernias can be watched, which need repair, and which signs mean an emergency in Mumbai.",
+    cardText: "Which hernias can be watched safely, which need repair, and the signs that mean emergency care.",
+    publishedAt: "2026-12-20",
+    category: "Hernia",
+    icon: "t-hernia",
+    schemaAbout: "Hernia",
+    related: ["hernia-symptoms-diagnosis", "pilonidal-sinus-surgery-needed", "piles-surgery-needed"],
+  },
+  {
+    slug: "hernia-symptoms-diagnosis",
+    title: "Hernia symptoms and diagnosis",
+    h1: "What Are the Symptoms of a Hernia, and How Is It Diagnosed?",
+    description: "Learn the common hernia symptoms, how groin and navel hernias are diagnosed, which tests help and which signs mean an emergency, with advice from Mumbai.",
+    cardText: "The usual signs of a hernia, the common types, how it is diagnosed, and what else can look like one.",
+    publishedAt: "2026-12-22",
+    category: "Hernia",
+    icon: "a-hernia-check",
+    schemaAbout: "Hernia",
+    related: ["hernia-surgery-needed", "pilonidal-sinus-surgery-needed", "piles-symptoms-bleeding"],
+  },
 ];
 
 export const answersHub = {
   path: "/answers",
   title: "Answer pages",
-  description: "Plain-language answers about piles, fissure, fistula, surgery, cost, symptoms, laser treatment, recovery and home care, reviewed by Dr. Jiten Chowdhry.",
+  description: "Plain-language answers about piles, fissure, fistula, pilonidal sinus and hernia: symptoms, surgery, cost and recovery, reviewed by Dr. Jiten Chowdhry.",
 };
 
 export function answerBySlug(slug: string): AnswerArticle | undefined {
