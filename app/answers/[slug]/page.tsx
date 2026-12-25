@@ -50,6 +50,7 @@ export default async function Page({ params }: { params: Params }) {
         faqs,
         references,
         about: article.schemaAbout,
+        aboutType: article.schemaAboutType,
       })} />
       <PageScript page="AnswerArticlePage" />
     </>

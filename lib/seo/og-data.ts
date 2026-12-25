@@ -123,7 +123,7 @@ export const ogPages: Record<string, OgPage> = {
   answers: {
     eyebrow: "PATIENT ANSWERS",
     title: "Answer pages",
-    subtitle: "Plain answers about piles, fissure, fistula, pilonidal sinus and hernia",
+    subtitle: "Plain answers about piles, fissure, fistula, hernia and laparoscopic surgery",
     alt: "Answer pages by Dr. Jiten Chowdhry",
   },
   "answers--piles-surgery-needed": {
@@ -215,6 +215,36 @@ export const ogPages: Record<string, OgPage> = {
     title: "Hernia symptoms and diagnosis",
     subtitle: "Common signs, how a hernia is diagnosed and which tests help",
     alt: "Hernia symptoms and diagnosis explained by Dr. Jiten Chowdhry",
+  },
+  "answers--hernia-surgery-cost-mumbai": {
+    eyebrow: "HERNIA ANSWER",
+    title: "Hernia surgery cost in Mumbai",
+    subtitle: "What changes the price, how mesh matters and how to compare quotes",
+    alt: "Hernia surgery cost in Mumbai explained by Dr. Jiten Chowdhry",
+  },
+  "answers--laparoscopic-vs-open-hernia-surgery": {
+    eyebrow: "HERNIA ANSWER",
+    title: "Laparoscopic vs open hernia surgery",
+    subtitle: "Pain, recovery, recurrence and cost compared, and who suits each repair",
+    alt: "Laparoscopic and open hernia surgery compared by Dr. Jiten Chowdhry",
+  },
+  "answers--hernia-recurrence-after-surgery": {
+    eyebrow: "HERNIA ANSWER",
+    title: "Can a hernia come back after surgery?",
+    subtitle: "Recurrence after mesh repair, what raises the risk and how to prevent it",
+    alt: "Hernia recurrence after surgery explained by Dr. Jiten Chowdhry",
+  },
+  "answers--laparoscopic-vs-open-surgery": {
+    eyebrow: "LAPAROSCOPIC SURGERY ANSWER",
+    title: "Laparoscopic vs open surgery",
+    subtitle: "Recovery, pain and risks compared, and when open surgery is safer",
+    alt: "Laparoscopic and open surgery compared by Dr. Jiten Chowdhry",
+  },
+  "answers--single-incision-laparoscopic-surgery-sils": {
+    eyebrow: "LAPAROSCOPIC SURGERY ANSWER",
+    title: "Single-incision surgery (SILS)",
+    subtitle: "How one navel cut works, its benefits and risks, and who it suits",
+    alt: "Single-incision laparoscopic surgery explained by Dr. Jiten Chowdhry",
   },
   book: {
     eyebrow: "APPOINTMENTS",

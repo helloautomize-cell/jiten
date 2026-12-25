@@ -72,7 +72,7 @@ Yes. Pregnancy and obesity raise pressure inside the abdomen and stretch the wal
 If you have a lump or a persistent groin ache, [book a hernia examination](/book). Consultations are available in Mulund, Bhandup and Ghatkopar. Send the request on WhatsApp through the booking page, or call +91 70219 47836.
 
 ## Related reading
-- [Keyhole and open hernia repair](/hernia#gd-5)
+- [Keyhole and open hernia repair](/answers/laparoscopic-vs-open-hernia-surgery)
 - [Does every hernia need surgery](/answers/hernia-surgery-needed)
 - [What happens at your first visit](/first-visit)
 

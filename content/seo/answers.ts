@@ -8,6 +8,7 @@ export type AnswerArticle = {
   category: string;
   icon: string;
   schemaAbout?: string;
+  schemaAboutType?: "MedicalCondition" | "MedicalProcedure";
   related?: string[];
 };
 
@@ -176,12 +177,74 @@ export const answerArticles: AnswerArticle[] = [
     schemaAbout: "Hernia",
     related: ["hernia-surgery-needed", "pilonidal-sinus-surgery-needed", "piles-symptoms-bleeding"],
   },
+  {
+    slug: "hernia-surgery-cost-mumbai",
+    title: "Hernia surgery cost in Mumbai",
+    h1: "How Much Does Hernia Surgery Cost in Mumbai?",
+    description: "Hernia surgery cost in Mumbai usually ranges from about ₹40,000 to ₹1,50,000. See what changes the price and how mesh and laparoscopy matter.",
+    cardText: "Approximate Mumbai price ranges by repair, what mesh and laparoscopy add, and how to compare quotes.",
+    publishedAt: "2026-12-14",
+    category: "Hernia",
+    icon: "a-hernia-cost",
+    schemaAbout: "Hernia",
+    related: ["laparoscopic-vs-open-hernia-surgery", "hernia-surgery-needed", "hernia-recurrence-after-surgery"],
+  },
+  {
+    slug: "laparoscopic-vs-open-hernia-surgery",
+    title: "Laparoscopic vs open hernia surgery",
+    h1: "Laparoscopic or Open Hernia Surgery: Which Is Better?",
+    description: "Laparoscopic or open hernia surgery? Compare pain, recovery, recurrence, anaesthesia and cost, and see who suits each approach, with advice from Mumbai.",
+    cardText: "Pain, recovery, recurrence, anaesthesia and cost compared, and who suits each type of repair.",
+    publishedAt: "2026-12-17",
+    category: "Hernia",
+    icon: "a-hernia-compare",
+    schemaAbout: "Hernia",
+    related: ["hernia-recurrence-after-surgery", "hernia-surgery-cost-mumbai", "laparoscopic-vs-open-surgery"],
+  },
+  {
+    slug: "hernia-recurrence-after-surgery",
+    title: "Can a hernia come back after surgery?",
+    h1: "Can a Hernia Come Back After Surgery?",
+    description: "Can a hernia come back after surgery? Learn recurrence rates after mesh repair, what raises the risk, how to prevent it and what to do if the lump returns.",
+    cardText: "How often hernias return after mesh repair, what raises the risk, and how to protect the repair.",
+    publishedAt: "2026-12-20",
+    category: "Hernia",
+    icon: "a-hernia-return",
+    schemaAbout: "Hernia",
+    related: ["laparoscopic-vs-open-hernia-surgery", "hernia-surgery-needed", "hernia-symptoms-diagnosis"],
+  },
+  {
+    slug: "laparoscopic-vs-open-surgery",
+    title: "Laparoscopic vs open surgery",
+    h1: "Is Laparoscopic Surgery Always Better Than Open Surgery?",
+    description: "Is laparoscopic surgery always better than open surgery? Compare recovery, pain, risks and suitability to see when keyhole or open surgery is safer.",
+    cardText: "What keyhole surgery does well, when open surgery is safer, and what to ask before you choose.",
+    publishedAt: "2026-12-23",
+    category: "Laparoscopic surgery",
+    icon: "a-laparoscopy",
+    schemaAbout: "Laparoscopic surgery",
+    schemaAboutType: "MedicalProcedure",
+    related: ["single-incision-laparoscopic-surgery-sils", "laparoscopic-vs-open-hernia-surgery", "hernia-surgery-needed"],
+  },
+  {
+    slug: "single-incision-laparoscopic-surgery-sils",
+    title: "Single-incision surgery (SILS)",
+    h1: "What Is Single-Incision Laparoscopic Surgery (SILS)?",
+    description: "What is single incision laparoscopic surgery (SILS)? Learn how it works, which operations use it, its benefits and risks, and who suits it in Mumbai.",
+    cardText: "How surgery through one navel cut works, its benefits and risks, and who it suits.",
+    publishedAt: "2026-12-25",
+    category: "Laparoscopic surgery",
+    icon: "a-single-port",
+    schemaAbout: "Single-incision laparoscopic surgery",
+    schemaAboutType: "MedicalProcedure",
+    related: ["laparoscopic-vs-open-surgery", "laparoscopic-vs-open-hernia-surgery", "hernia-surgery-cost-mumbai"],
+  },
 ];
 
 export const answersHub = {
   path: "/answers",
   title: "Answer pages",
-  description: "Plain-language answers about piles, fissure, fistula, pilonidal sinus and hernia: symptoms, surgery, cost and recovery, reviewed by Dr. Jiten Chowdhry.",
+  description: "Plain-language answers about piles, fissure, fistula, pilonidal sinus, hernia and laparoscopic surgery: symptoms, cost and recovery, reviewed by Dr. Jiten Chowdhry.",
 };
 
 export function answerBySlug(slug: string): AnswerArticle | undefined {

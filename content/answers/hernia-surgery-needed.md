@@ -31,7 +31,7 @@ The main risk is that bowel becomes trapped and loses its blood supply. This is 
 A strangulated hernia has its blood supply cut off. The lump becomes hard, tense and tender, and the patient has severe pain, vomiting and no passage of gas or stool. It cannot be pushed back. This needs emergency surgery within hours, and sometimes a section of bowel must be removed. Do not wait for the pain to settle, and do not massage the lump. Hospital admission in the same day is the safe course. Planned surgery is much safer and simpler than an emergency operation.
 
 ## How do I decide about surgery in practice?
-The decision rests on the type of hernia, symptoms, your age and health, and your work. A patient who lifts weights or works in manual labour in Mulund or Bhandup may prefer repair early. Others with other illnesses may prefer to wait. Choose the technique after reading about [open and laparoscopic repair](/hernia#gd-5) and ask how the surgeon manages recurrence and the long-term outlook.
+The decision rests on the type of hernia, symptoms, your age and health, and your work. A patient who lifts weights or works in manual labour in Mulund or Bhandup may prefer repair early. Others with other illnesses may prefer to wait. Choose the technique after reading about [open and laparoscopic repair](/answers/laparoscopic-vs-open-hernia-surgery) and ask how the surgeon manages [recurrence](/answers/hernia-recurrence-after-surgery) and the long-term outlook.
 
 ## A clinic example: waiting with a review plan
 A 58-year-old retired clerk from Mulund had a small right groin bulge that appeared on coughing, with only a mild pulling feeling. Examination confirmed a small inguinal hernia that went back easily. We discussed watchful waiting and agreed to review every six months, with clear warning signs. Fourteen months later the discomfort began to interfere with his morning walks, and he chose a laparoscopic repair. He went home the next day. Waiting is a decision with a review plan, not a way of ignoring the hernia. Details changed to protect patient privacy.
@@ -73,6 +73,7 @@ If you have a lump or discomfort in the groin or navel, [book a consultation abo
 
 ## Related reading
 - [Symptoms of a hernia and how it is diagnosed](/answers/hernia-symptoms-diagnosis)
+- [Hernia surgery cost in Mumbai](/answers/hernia-surgery-cost-mumbai)
 - [Hernia treatment at the clinic](/hernia)
 - [All treatments at the clinic](/treatments)
 

@@ -517,6 +517,7 @@ export function answerArticleGraph(opts: {
   faqs: PageFaq[];
   references: string[];
   about?: string;
+  aboutType?: "MedicalCondition" | "MedicalProcedure";
 }): object {
   const url = abs(opts.path);
   return graph(
@@ -526,7 +527,7 @@ export function answerArticleGraph(opts: {
       description: opts.description,
       type: "MedicalWebPage",
       extra: {
-        about: { "@type": "MedicalCondition", name: opts.about ?? "Haemorrhoids (piles)" },
+        about: { "@type": opts.aboutType ?? "MedicalCondition", name: opts.about ?? "Haemorrhoids (piles)" },
         author: { "@id": IDS.doctor },
         reviewedBy: { "@id": IDS.doctor },
         datePublished: opts.publishedAt,

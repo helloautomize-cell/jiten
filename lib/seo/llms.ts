@@ -56,7 +56,7 @@ export function llmsTxt(): string {
     `- [Condition finder](${abs("/conditions")}): four short questions that match symptoms to the conditions treated here.`,
     `- [Patient questions](${abs("/faq")}): real questions patients ask, answered plainly and medically reviewed.`,
     `- [Patient guides](${abs("/guides")}): longer plain-language reads.`,
-    `- [Answer pages](${abs("/answers")}): detailed answers about piles, fissure, fistula, pilonidal sinus, hernia, surgery, cost, symptoms, laser treatment, recovery and home care.`,
+    `- [Answer pages](${abs("/answers")}): detailed answers about piles, fissure, fistula, pilonidal sinus, hernia, laparoscopic surgery, cost, symptoms, laser treatment, recovery and home care.`,
     "",
     "## Answer pages",
     "",
