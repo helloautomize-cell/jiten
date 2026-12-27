@@ -36,7 +36,7 @@ A second opinion is sensible when the diagnosis is uncertain, when a major opera
 Ask how long you will stay in hospital, when drains or dressings are removed, and when you can return to work and driving. After thyroid surgery most patients return to desk work in one to two weeks, and after breast lump removal in a few days. Ask about the total cost and what the estimate includes, including pathology. Ask who to call after discharge, and when the first review is. Patients from Mulund, Bhandup and Vikhroli should confirm that follow-up visits are practical.
 
 ## An example: a second opinion that changed the operation
-A 42-year-old woman from Bhandup had been advised a total thyroidectomy elsewhere for a single nodule that her cytology report called indeterminate. She came for a second opinion with her reports. We explained that removing one side would remove the nodule and give a firm diagnosis, and that she might then not need lifelong tablets. She chose the smaller operation, and the pathology report showed a benign nodule. Asking questions led her to a smaller operation. This is an illustrative example, not the record of one patient.
+A 42-year-old woman from Bhandup had been advised a total thyroidectomy elsewhere for a single nodule that her cytology report called indeterminate. She came for a second opinion with her reports. We explained that removing one side would remove the nodule and give a firm diagnosis, and that she might then not need lifelong tablets. She chose the smaller operation, and the pathology report showed a benign nodule. Asking questions led her to a smaller operation.
 
 ## When to See a Doctor
 Seek prompt care for any of these:

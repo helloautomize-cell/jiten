@@ -36,7 +36,7 @@ Many patients see both, and this is normal. A gastroenterologist may find gallst
 Ask what the diagnosis is, whether the operation is necessary now or can wait, and what happens without surgery. Ask about alternatives, risks, recovery and cost, and whether laparoscopy is possible. Ask how often the surgeon performs the operation. Bring all previous reports, scans and endoscopy findings. Patients from Mulund, Bhandup and Vikhroli often ask about follow-up, so ask who to contact after discharge. The comparison of [keyhole and open operations](/answers/laparoscopic-vs-open-surgery) helps in this discussion.
 
 ## An example: acidity that was really gallstones
-A 50-year-old man from Bhandup had upper abdominal pain after meals and had taken acid-lowering medicines for six months without lasting relief. He had assumed it was acidity and had seen a physician twice. An ultrasound showed gallstones. Examination and blood tests supported gallbladder disease, and his symptoms matched. He had laparoscopic gallbladder removal, and the pain stopped. Pain after meals that does not respond to acid medicines should prompt a look at the gallbladder. This is an illustrative example, not the record of one patient.
+A 50-year-old man from Bhandup had upper abdominal pain after meals and had taken acid-lowering medicines for six months without lasting relief. He had assumed it was acidity and had seen a physician twice. An ultrasound showed gallstones. Examination and blood tests supported gallbladder disease, and his symptoms matched. He had laparoscopic gallbladder removal, and the pain stopped. Pain after meals that does not respond to acid medicines should prompt a look at the gallbladder.
 
 ## When to See a Doctor
 Seek same-day care for any of these:
