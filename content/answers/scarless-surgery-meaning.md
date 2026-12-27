@@ -35,7 +35,7 @@ Keep the wound clean and dry until it has healed. Protect new scars from sun for
 Ask where exactly the cuts will be and how many, whether the operation is the same as the standard one or a modified version, and what extra risks apply. Ask what happens if the surgeon must add a cut or convert to a larger incision. Ask about cost and the surgeon's experience with this method. A surgeon who recommends the standard operation when it is safer is giving you good advice. The broader comparison is in our page on [how keyhole and open surgery compare](/answers/laparoscopic-vs-open-surgery).
 
 ## A clinic example: where the wound would be
-A 33-year-old model from Mulund was worried about scars before an operation for a fistula. We explained that the operation is done from the anal side and that no visible scar would remain on the skin, though the inner wound would heal over a few weeks. She had laser closure, and recovery was uneventful. In the anal region a visible scar is rarely the issue, and hearing exactly where the wound would be reassured her.
+A 33-year-old model from Mulund was worried about scars before an operation for a fistula. We explained that the operation is done from the anal side and that no visible scar would remain on the skin, though the inner wound would heal over a few weeks. She had laser closure, and recovery was uneventful. In the anal region a visible scar is rarely the issue, and hearing exactly where the wound would be reassured her. Details changed to protect patient privacy.
 
 ## When to See a Doctor
 Seek care for any of these:

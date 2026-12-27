@@ -35,7 +35,7 @@ A specialist is wise for confirmed breast cancer needing complex surgery or reco
 Ask which tests are needed and what each will show. Ask whether the lump is likely to be benign or not, and what the options are, including watching. Ask what the surgeon's experience is, and what the plan is if a biopsy shows cancer. Patients from Mulund, Bhandup and Vikhroli often prefer to have tests and surgery close to home, so ask which parts can be done locally. Bring earlier reports, scans and a list of medicines.
 
 ## A clinic example: a breast lump that needed testing
-A 34-year-old woman from Mulund found a firm, mobile lump in her left breast. She was frightened and had delayed for two months. Examination suggested a fibroadenoma, and an ultrasound with a core biopsy confirmed it. We discussed watching with review at six months or removing it, and she chose removal for peace of mind. It was done as day care under local anaesthesia and the pathology report matched. It took tests to settle what the lump was.
+A 34-year-old woman from Mulund found a firm, mobile lump in her left breast. She was frightened and had delayed for two months. Examination suggested a fibroadenoma, and an ultrasound with a core biopsy confirmed it. We discussed watching with review at six months or removing it, and she chose removal for peace of mind. It was done as day care under local anaesthesia and the pathology report matched. It took tests to settle what the lump was. Details changed to protect patient privacy.
 
 ## When to See a Doctor
 Seek prompt care for any of these:

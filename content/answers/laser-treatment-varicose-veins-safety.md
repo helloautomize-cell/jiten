@@ -36,7 +36,7 @@ You walk immediately afterward and are advised to walk 30 minutes daily. A compr
 Laser is not advised during pregnancy, with an active deep vein clot, in people who cannot walk, and where arterial circulation in the leg is poor. Very tortuous or very large superficial veins may be better treated with another method. Patients on blood thinners need individual advice. A scan and examination decide, and a surgeon who offers several methods can pick the right method and say honestly when laser is not it.
 
 ## A clinic example: back on the ward by day three
-A 38-year-old nurse from Vikhroli had heavy, tired legs after twelve-hour shifts and a bulging vein behind the right knee. A duplex scan showed a leaking short saphenous vein. She had endovenous laser closure under local anaesthesia, walked out the same afternoon, and wore a stocking for ten days. She had a tight, bruised feeling for two weeks and went back to work on day three. At the three-month scan the vein was closed. The scan had shown which vein to treat.
+A 38-year-old nurse from Vikhroli had heavy, tired legs after twelve-hour shifts and a bulging vein behind the right knee. A duplex scan showed a leaking short saphenous vein. She had endovenous laser closure under local anaesthesia, walked out the same afternoon, and wore a stocking for ten days. She had a tight, bruised feeling for two weeks and went back to work on day three. At the three-month scan the vein was closed. The scan had shown which vein to treat. Details changed to protect patient privacy.
 
 ## When to See a Doctor
 Seek care promptly for any of these:

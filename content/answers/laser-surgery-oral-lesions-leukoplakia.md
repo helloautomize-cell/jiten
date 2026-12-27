@@ -36,7 +36,7 @@ Expect soreness and a white or yellow healing surface for one to three weeks. Ea
 Confirmed oral cancer needs a different pathway. The surgeon orders imaging, assesses the neck glands, and plans treatment with an oncologist and often a radiation specialist. Laser may be used for selected early lesions, but surgery for cancer often involves wider removal and neck treatment. A patient told that laser alone is enough for oral cancer should ask for the staging results and a second opinion.
 
 ## A clinic example: a small patch in the cheek
-A 37-year-old shopkeeper from Bhandup had a 1 cm white patch inside his left cheek that had been present for six months. A biopsy showed moderate dysplasia. He had laser excision under local anaesthesia, which took 20 minutes, and the specimen showed clear margins. He ate soft food for ten days and healing was complete at three weeks. He stopped gutka and attends review every four months. Laser removed the patch, but the biopsy and the follow-up visits shaped the plan.
+A 37-year-old shopkeeper from Bhandup had a 1 cm white patch inside his left cheek that had been present for six months. A biopsy showed moderate dysplasia. He had laser excision under local anaesthesia, which took 20 minutes, and the specimen showed clear margins. He ate soft food for ten days and healing was complete at three weeks. He stopped gutka and attends review every four months. Laser removed the patch, but the biopsy and the follow-up visits shaped the plan. Details changed to protect patient privacy.
 
 ## When to See a Doctor
 Seek prompt care for any of these:

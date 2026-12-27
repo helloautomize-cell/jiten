@@ -34,7 +34,7 @@ Endovenous laser and radiofrequency close the faulty vein from inside through a 
 Many people stay stable for years. In others the pressure rises over time, causing swelling, skin darkening and hardening, and eventually an ulcer near the ankle that heals slowly and recurs. A vein near the skin can bleed heavily after minor injury, and a clot can form in a superficial vein, which is painful but usually not dangerous. A clot in a deep vein is an emergency. Treating early is simpler, and stockings can slow progression while a decision is made.
 
 ## A clinic example: aching legs after a day of standing
-A 45-year-old school teacher from Mulund had aching legs and ankle swelling by evening for three years. She stood for six hours a day and wore stockings irregularly. A duplex scan showed leakage in the great saphenous vein of the left leg and early skin darkening at the ankle. She chose laser closure under local anaesthesia, went home the same day and returned to teaching in three days. The aching settled over a month. The scan found the cause, and treating the leaking vein worked better for her than stockings alone.
+A 45-year-old school teacher from Mulund had aching legs and ankle swelling by evening for three years. She stood for six hours a day and wore stockings irregularly. A duplex scan showed leakage in the great saphenous vein of the left leg and early skin darkening at the ankle. She chose laser closure under local anaesthesia, went home the same day and returned to teaching in three days. The aching settled over a month. The scan found the cause, and treating the leaking vein worked better for her than stockings alone. Details changed to protect patient privacy.
 
 ## When to See a Doctor
 Seek care promptly for any of these:
