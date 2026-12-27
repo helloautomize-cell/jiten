@@ -37,7 +37,7 @@ Most patients feel pressure and a gagging sensation, but little pain, and sedati
 ## What happens after the test?
 You can usually go home the same day. If you had sedation, do not drive, sign documents or operate machinery for the rest of the day. The doctor tells you the main findings before you leave, and biopsy results usually take a few days. Report severe chest or abdominal pain, fever, vomiting blood or black stools, or difficulty breathing, since these can signal a complication. Treatment depends on the findings, and many patients need only medicines. You may also be advised about [laparoscopic treatment](/answers/laparoscopic-vs-open-surgery) if a surgical problem such as a hiatus hernia is found.
 
-## An example: three months of antacids
+## A clinic example: three months of antacids
 A 48-year-old woman from Mulund had burning in the upper abdomen and bloating for three months, with little relief from over-the-counter antacids and a poor appetite. An upper GI endoscopy under throat spray showed gastritis and a small ulcer, and a biopsy confirmed Helicobacter pylori. She was treated with a combination of acid-lowering medicine and antibiotics for two weeks and was symptom-free at follow-up. No surgery was needed. An endoscopy gave the answer that three months of antacids had not.
 
 ## When to See a Doctor

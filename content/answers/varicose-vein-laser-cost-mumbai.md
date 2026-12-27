@@ -30,7 +30,7 @@ Many Indian health policies cover treatment of varicose veins when it is medical
 ## How can I compare quotes fairly?
 Compare the same method, for the same number of veins, in the same room category. Ask how many vein segments will be treated, whether stockings, follow-up scans and a repeat treatment if the vein fails to close are included. Ask why that method suits your scan, and what the chance of success is. A very low quote may omit the scan or the disposable fibre. Patients from Mulund, Bhandup and Vikhroli should also add review visits to the plan. The safety of the method is covered in our page on [laser treatment for varicose veins](/answers/laser-treatment-varicose-veins-safety).
 
-## An example: what the insurer asked for
+## A clinic example: what the insurer asked for
 A 50-year-old shopkeeper from Bhandup had a leg ulcer near the ankle that had recurred twice. A duplex scan showed leaking superficial veins. His insurer asked for the scan, the examination notes and a statement that treatment was medically necessary, and paid after pre-authorisation. He chose laser closure on one leg and wore stockings afterwards. The ulcer healed in six weeks. The scan and clear notes settled the insurance claim, and treating the veins allowed the ulcer to heal.
 
 ## When to See a Doctor

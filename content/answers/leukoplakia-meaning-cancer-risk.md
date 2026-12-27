@@ -33,7 +33,7 @@ The first step is to stop tobacco, areca nut and alcohol, and patches sometimes 
 ## What follow-up is needed?
 Even after removal, new patches can appear, because the whole lining of the mouth has been exposed to tobacco. Review is advised every three to six months for at least two years, and then yearly. Check your own mouth monthly in good light, looking for new white or red patches, ulcers, lumps and changes in colour. Report any ulcer that has not healed within two to three weeks. Support to stop tobacco, including counselling and medicines, improves the chance of success, and your doctor can arrange it.
 
-## An example: a painless patch found by a dentist
+## A clinic example: a painless patch found by a dentist
 A 42-year-old autorickshaw driver from Vikhroli had chewed gutka for fifteen years. A dentist noticed a white patch on the inside of his cheek that had been present for eight months. The patch was slightly rough with a small speckled area. A biopsy showed moderate dysplasia. He had the patch removed under local anaesthesia, and the tissue showed clear margins. We counselled him on stopping tobacco, and he has attended review every four months. A patch without pain still needs a biopsy.
 
 ## When to See a Doctor
