@@ -33,7 +33,7 @@ These are general patterns. Results vary with the operation and the surgeon.
 | Cost | Usually higher | Usually lower |
 
 ## What should I ask my surgeon?
-Ask why this approach suits your condition, how often the surgeon performs it, what the chance of conversion is, and what the main risks are. Ask about hospital stay, return to work and cost. A patient told that laparoscopy is always better, or that open is always safer, has not been given the full picture. Questions about [single-incision options](/answers/single-incision-laparoscopic-surgery-sils) and about scarless surgery are worth raising if you care about the scar. Ask also whether a cosmetic gain would add any extra risk in your own case, and what the surgeon would do if the plan had to change during the operation.
+Ask why this approach suits your condition, how often the surgeon performs it, what the chance of conversion is, and what the main risks are. Ask about hospital stay, return to work and cost. A patient told that laparoscopy is always better, or that open is always safer, has not been given the full picture. Questions about [single-incision options](/answers/single-incision-laparoscopic-surgery-sils) and about [scarless surgery](/answers/scarless-surgery-meaning) are worth raising if you care about the scar. Ask also whether a cosmetic gain would add any extra risk in your own case, and what the surgeon would do if the plan had to change during the operation.
 
 ## A clinic example: converting to protect the bile duct
 A 44-year-old homemaker from Vikhroli had repeated gallstone attacks and chose laparoscopic gallbladder removal. During surgery the gallbladder was densely inflamed and the anatomy was unclear, and we converted to a small open incision to protect the bile duct. We had discussed this possibility before surgery. She went home on day four, and the wound healed well. A surgeon who converts when the anatomy is unclear is protecting the patient. Details changed to protect patient privacy.
@@ -74,8 +74,8 @@ Usually, yes, because of the camera system, disposable ports and general anaesth
 If you have been advised an operation and want to know whether a laparoscopic approach is suitable, [book a consultation about your surgery](/book). Consultations are available in Mulund, Bhandup and Ghatkopar. Send the request on WhatsApp through the booking page, or call +91 70219 47836.
 
 ## Related reading
-- [Gallstones and gallbladder surgery](/gallstones)
-- [Endoscopy at the clinic](/endoscopy)
+- [Gastroenterologist or GI surgeon](/answers/gastroenterologist-vs-gi-surgeon)
+- [How to prepare for an upper GI endoscopy](/answers/upper-gi-endoscopy-preparation)
 - [How hernia surgery is done at the clinic](/hernia)
 
 ## References

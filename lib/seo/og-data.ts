@@ -123,7 +123,7 @@ export const ogPages: Record<string, OgPage> = {
   answers: {
     eyebrow: "PATIENT ANSWERS",
     title: "Answer pages",
-    subtitle: "Plain answers about piles, fissure, fistula, hernia and laparoscopic surgery",
+    subtitle: "Plain answers about piles, hernia, varicose veins, endoscopy and more",
     alt: "Answer pages by Dr. Jiten Chowdhry",
   },
   "answers--piles-surgery-needed": {
@@ -245,6 +245,66 @@ export const ogPages: Record<string, OgPage> = {
     title: "Single-incision surgery (SILS)",
     subtitle: "How one navel cut works, its benefits and risks, and who it suits",
     alt: "Single-incision laparoscopic surgery explained by Dr. Jiten Chowdhry",
+  },
+  "answers--scarless-surgery-meaning": {
+    eyebrow: "SCARLESS SURGERY ANSWER",
+    title: "What scarless surgery means",
+    subtitle: "Which procedures leave no visible scar, and which only hide it",
+    alt: "Scarless surgery explained by Dr. Jiten Chowdhry",
+  },
+  "answers--gastroenterologist-vs-gi-surgeon": {
+    eyebrow: "DIGESTIVE CARE ANSWER",
+    title: "Gastroenterologist or GI surgeon?",
+    subtitle: "What each doctor treats, and whom to see first",
+    alt: "Choosing a gastroenterologist or GI surgeon, explained by Dr. Jiten Chowdhry",
+  },
+  "answers--upper-gi-endoscopy-preparation": {
+    eyebrow: "ENDOSCOPY ANSWER",
+    title: "Upper GI endoscopy preparation",
+    subtitle: "Fasting, medicines, what the test feels like and what comes after",
+    alt: "Upper GI endoscopy preparation explained by Dr. Jiten Chowdhry",
+  },
+  "answers--varicose-veins-surgery-needed": {
+    eyebrow: "VARICOSE VEINS ANSWER",
+    title: "Do varicose veins need surgery?",
+    subtitle: "Which veins can be watched, and which need treatment",
+    alt: "When varicose veins need surgery, explained by Dr. Jiten Chowdhry",
+  },
+  "answers--laser-treatment-varicose-veins-safety": {
+    eyebrow: "VARICOSE VEINS ANSWER",
+    title: "Laser treatment for varicose veins",
+    subtitle: "How it works, how safe it is, and who it does not suit",
+    alt: "Laser treatment for varicose veins explained by Dr. Jiten Chowdhry",
+  },
+  "answers--varicose-vein-laser-cost-mumbai": {
+    eyebrow: "VARICOSE VEINS ANSWER",
+    title: "Varicose vein laser cost in Mumbai",
+    subtitle: "What changes the price per leg, and when insurance may help",
+    alt: "Varicose vein laser treatment cost in Mumbai explained by Dr. Jiten Chowdhry",
+  },
+  "answers--general-surgeon-breast-thyroid": {
+    eyebrow: "BREAST AND THYROID ANSWER",
+    title: "Breast and thyroid conditions",
+    subtitle: "What a general surgeon manages, and when to see a specialist",
+    alt: "Breast and thyroid conditions explained by Dr. Jiten Chowdhry",
+  },
+  "answers--questions-before-thyroid-breast-surgery": {
+    eyebrow: "BREAST AND THYROID ANSWER",
+    title: "Before thyroid or breast surgery",
+    subtitle: "Questions on diagnosis, risks, scars, recovery and follow-up",
+    alt: "Questions to ask before thyroid or breast surgery, by Dr. Jiten Chowdhry",
+  },
+  "answers--leukoplakia-meaning-cancer-risk": {
+    eyebrow: "ORAL LESIONS ANSWER",
+    title: "Leukoplakia and cancer risk",
+    subtitle: "What a white patch can mean, and why a biopsy matters",
+    alt: "Leukoplakia and cancer risk explained by Dr. Jiten Chowdhry",
+  },
+  "answers--laser-surgery-oral-lesions-leukoplakia": {
+    eyebrow: "ORAL LESIONS ANSWER",
+    title: "Laser surgery for oral lesions",
+    subtitle: "Who it suits, how it compares with a scalpel, and healing",
+    alt: "Laser surgery for oral lesions explained by Dr. Jiten Chowdhry",
   },
   book: {
     eyebrow: "APPOINTMENTS",

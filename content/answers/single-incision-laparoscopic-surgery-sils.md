@@ -74,7 +74,7 @@ If you would like to know whether single-incision surgery suits your condition, 
 
 ## Related reading
 - [Keyhole and open surgery compared](/answers/laparoscopic-vs-open-surgery)
-- [Gallstones and gallbladder surgery](/gallstones)
+- [What scarless surgery means](/answers/scarless-surgery-meaning)
 - [About Dr Jiten Chowdhry and the clinic](/doctor)
 
 ## References
