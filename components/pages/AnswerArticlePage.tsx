@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import Markdown from "@/components/Markdown";
-import { answerArticles, answerBySlug, answerPath, formatAnswerDate, type AnswerArticle } from "@/content/seo/answers";
+import { answerArticles, answerBySlug, answerPath, formatAnswerDate, relatedTreatment, type AnswerArticle } from "@/content/seo/answers";
 import { answerReadingTime } from "@/lib/answer-content";
 import { site } from "@/lib/site-config";
 
@@ -13,6 +13,7 @@ export default function AnswerArticlePage({ article, markdown }: Props) {
   const related = article.related
     ? article.related.flatMap((slug) => answerBySlug(slug) ?? [])
     : answerArticles.filter((item) => item.slug !== article.slug).slice(0, 3);
+  const treatment = relatedTreatment(article);
   const readingTime = answerReadingTime(markdown);
 
   return (
@@ -29,7 +30,7 @@ export default function AnswerArticlePage({ article, markdown }: Props) {
                 <span><svg><use href="#i-cal" /></svg>Published <time dateTime={article.publishedAt}>{formatAnswerDate(article.publishedAt)}</time></span>
                 <span><svg><use href="#i-path" /></svg>{readingTime} minute read</span>
               </div>
-              <div className="rvw arvw"><span className="rmark"><svg><use href="#i-team" /></svg></span><span>{"Medically reviewed by "}<b>Dr. Jiten Chowdhry</b>, MS (General Surgery), MMC Reg. {site.doctor.regNo}</span></div>
+              <div className="rvw arvw"><span className="rmark"><svg><use href="#i-team" /></svg></span><span>{"Medically reviewed by "}<b>Dr. Jiten Chowdhry</b>, MS (General Surgery), MMC Reg. no. {site.doctor.regNo}{article.reviewedOn ? <>{" on "}<time dateTime={article.reviewedOn}>{formatAnswerDate(article.reviewedOn)}</time></> : null}</span></div>
             </div>
             <div className="aheroicon" aria-hidden="true">
               <span className="aring" />
@@ -44,6 +45,7 @@ export default function AnswerArticlePage({ article, markdown }: Props) {
         <div className="wrap">
           <article className="answer-body">
             <Markdown source={markdown} />
+            {treatment ? <p className="reltreat"><b>Related treatment:</b>{" "}<a href={`/${treatment.slug}`}>{treatment.label}</a></p> : null}
           </article>
         </div>
       </section>

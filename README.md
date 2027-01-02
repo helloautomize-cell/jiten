@@ -1,4 +1,4 @@
-# Dr. Jiten Chowdhry — website
+# Dr. Jiten Chowdhry website
 
 Next.js App Router project for drjitenchowdhry.com.
 
@@ -15,10 +15,11 @@ Node 20.9 or newer. Deploy on Vercel (region bom1).
 
 ## Indexing control
 
-Search indexing is opt-in. The site ships noindexed everywhere until launch:
+The production build on Vercel is indexable. Previews and local builds are not, and every `*.vercel.app` address sends `X-Robots-Tag: noindex`, so only the main domain is indexed.
 
-- Set `NEXT_PUBLIC_ALLOW_INDEXING=true` in production to allow indexing.
-- `NEXT_PUBLIC_NOINDEX=1` forces noindex even in production (staging safety).
+- `npm run build` ends with `scripts/check-indexing.mjs`, which fails a production build that blocks crawlers or marks a page noindex.
+- `NEXT_PUBLIC_NOINDEX=1` forces noindex even in production.
+- `NEXT_PUBLIC_ALLOW_INDEXING=true` makes a local build indexable, for checks.
 - Google Search Console verification: set `NEXT_PUBLIC_GSC_VERIFICATION`.
 
 ## Validation
@@ -38,7 +39,7 @@ Both run against `http://127.0.0.1:3000` by default; override with `VALIDATE_BAS
 
 - Next.js 16 (App Router), React 19, TypeScript strict.
 - Routes are static; `/api/indexnow` is the only dynamic function.
-- Fonts are self-hosted with Fontsource (Instrument Serif, Manrope, IBM Plex Mono) — nothing is loaded from Google, which helps with DPDP compliance.
+- Fonts are self-hosted with Fontsource (Instrument Serif, Manrope, IBM Plex Mono). Nothing is loaded from Google, which helps with DPDP compliance.
 - Tailwind CSS v4 tokens in `app/globals.css`; preflight off so the site's own CSS stays as designed.
 
 ## Where things are

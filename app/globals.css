@@ -25,8 +25,11 @@
    PICTURE: an arched portrait with credential pills, then a drawn cross-section that explains piles, fissure and fistula.
    COLOUR and TYPE: warm paper, slate ink, deep green accent, forest panels; Instrument Serif display with one italic, Manrope body, Plex Mono labels (kit).
    LAYOUT: Automize mood A order: hero, marquee, why, consultation story, explainer, finder and services, clinic bento, doctor, podium carousel, first visit, guides, FAQ, CTA, visit, footer. */
+/* Fallbacks sized like the web fonts, so lines break in the same places before the fonts load */
+@font-face{font-family:"Serif Fallback";src:local("Times New Roman"),local("Liberation Serif"),local("Georgia");size-adjust:69%;ascent-override:143%;descent-override:45%;line-gap-override:0%}
+@font-face{font-family:"Sans Fallback";src:local("Arial"),local("Liberation Sans"),local("Roboto");size-adjust:103%;ascent-override:103%;descent-override:29%;line-gap-override:0%}
 :root{color-scheme:light;--paper:#F8F6F0;--paper2:#ECF2E8;--ink:#17262E;--ink2:#4A5A60;--line:#D6DED3;--accent:#0A7A45;--accentH:#08633A;--panel:#0F3B35;--panelInk:#F4F1E6;--leaf:#6BC13A;--lime:#C8DD4F;--alert:#B3261E;--wa:#0A7A45;--r:28px;
---disp:"Instrument Serif",Georgia,serif;--body:Manrope,system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+--disp:"Instrument Serif","Serif Fallback",Georgia,serif;--body:Manrope,"Sans Fallback",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:88px}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -635,3 +638,30 @@ body .bl:hover{box-shadow:0 0 0 5px rgba(200,230,120,.25),0 18px 34px -14px rgba
 body .b2:hover,body .b3:hover{transform:translateY(-2px)}
 body .btn:active{transform:scale(.97)}
 @media (prefers-reduced-motion:reduce){body .b1:hover::after,body .bl:hover::after{animation:none}}
+
+/* images keep their ratio from width and height */
+:where(img){height:auto}
+.wh .hrs{background:none;border:0;padding:0}
+.th.th h1 .ln2{padding-bottom:.2em;margin-bottom:-.2em}
+h1.nm>span{padding-bottom:.26em;margin-bottom:-.26em}
+.rvw img{flex:none}
+.ch .tx h3 em{color:var(--lime)}
+.doc a.btn+.princ{margin-top:26px}
+@media(min-width:1024px){nav.main a{white-space:nowrap}}
+@media(min-width:1024px) and (max-width:1340px){header.site .wrap{gap:18px}nav.main{gap:17px;font-size:15px}.brand small{display:none}}
+/* footer contact lines */
+footer .fb a{color:inherit}
+footer .fb p{margin-bottom:10px}
+/* phones: comfortable reading size and 44px tap targets */
+@media(max-width:1023px){
+.util button,.util a{min-height:44px;min-width:44px}
+.util a{display:inline-flex;align-items:center}
+.btn.btn.sm{min-height:44px}
+main :is(.jp,.bd,.ans,.c-fac,.pst,.gb,.vc,.k-ms,.k-tr,.press,.pr3,.you,.flag,.rung,.dstep,.tips,.hb,.hb2,.hfx,.dcard,.gdn,.wh,.gi,.ck-what,.cmf,.bkl,.bksteps,.pknot,.pb,.echap,.answer-body,.rv) :is(p,li,dd):not(.src,.note,.gnote,.aka,.eye,.mini p){font-size:16px}
+main :is(.crumb,.hxq nav,.vc,.mp,.chipz,.dcard,.fchips,.fsrc,.fnote,.azg,.azr,.gstrip,.ps) a,main a.fsrc,main .gl a,main .gl{display:inline-flex;align-items:center;min-height:44px}
+main .azr a{min-width:44px;justify-content:center}
+main .loc button,main .bkr{min-height:44px}
+main .rng input{min-height:44px}
+footer li a{display:inline-flex;align-items:center;min-height:44px}
+.ckb{padding:14px 16px;border-radius:18px}.ckb h2{font-size:21px;margin-bottom:4px}.ckb p{font-size:14px;line-height:1.45;margin-bottom:10px}
+}

@@ -1,204 +1,143 @@
-import { site } from "../site-config";
-import { abs, SITE_URL } from "./url";
+import { doctorFacts, site } from "../site-config";
+import { abs } from "./url";
 import { treatments } from "@/content/seo/treatments";
-import { clinicsFaqs, firstVisitFaqs } from "@/content/seo/faqs";
+import { coreMeta } from "@/content/seo/core-meta";
+import { clinicsFaqs, firstVisitFaqs, type PageFaq } from "@/content/seo/faqs";
+import { homeFaqs } from "@/content/seo/home";
 import { TREATMENT_CRUMB } from "./schema";
-import { answerArticles, answerPath } from "@/content/seo/answers";
-import { readAnswerMarkdown } from "@/lib/answer-content";
 
-const VIDEOS: { title: string; url: string }[] = [
-  { title: "Laser treatment for piles, explained", url: "https://www.youtube.com/watch?v=uUZ8KxRA9cQ" },
-  { title: "Fissure and piles, explained in a talk", url: "https://www.youtube.com/watch?v=jRI3muCVhCA" },
-  { title: "Laser treatment for fistula", url: "https://www.youtube.com/watch?v=o1aKPKj4hIA" },
-  { title: "Pilonidal sinus: the Bascom approach", url: "https://www.youtube.com/watch?v=6hEjisxmY1w" },
-  { title: "Sphincter saving surgery for fistula", url: "https://www.youtube.com/watch?v=Vk-rajSbupY" },
+/* Update when the facts or core pages change. */
+const LAST_UPDATED = "2 January 2027";
+
+const d = site.doctor;
+const TITLE = `# ${d.name} | ${site.brand}`;
+const INTRO = `> ${d.name} is a general, laparoscopic and laser proctology surgeon in Mumbai with ${d.experienceYears} years of experience. Patients speak to ${d.name} himself, in a private room, at his clinics in Bhandup, Mulund and Ghatkopar.`;
+
+const firstTwoSentences = (text: string) => (text.match(/[^.!?]+[.!?]+/g) ?? [text]).slice(0, 2).join("").trim();
+const faqLines = (faqs: PageFaq[]) => faqs.filter((f) => f.confirmed).flatMap((f) => [`Q: ${f.q}`, `A: ${f.a}`, ""]);
+
+const treatmentLines = treatments.map((t) => `- [${TREATMENT_CRUMB[t.slug] ?? t.aboutName}](${abs(t.path)}): ${firstTwoSentences(t.summary)}`);
+
+const clinicLines = [
+  ...site.clinics.map((c) => `- ${c.name}, ${c.area}: ${c.address} (${c.landmark}). Hours: ${c.hoursText}. [Google Maps](${c.googleBusinessProfile})`),
+  `- Phone: ${site.phone}`,
+  `- WhatsApp: ${site.phone} (https://wa.me/${site.whatsapp})`,
+  `- Email: ${site.email}. Bookings are by WhatsApp or phone, not email.`,
+  `- Languages: ${d.languages.join(", ")}`,
+  `- Insurance: many policies cover surgical procedures. The clinic team can explain the paperwork for your policy.`,
+  `- Areas: ${site.areasServed.join(", ")}`,
 ];
 
-function firstSentence(text: string): string {
-  const match = text.match(/^[^.!?]*[.!?]/);
-  return match ? match[0] : text;
-}
-
-function clinicLines(): string[] {
-  return site.clinics.map(
-    (c) =>
-      `${c.name}, ${c.area}: ${c.address}.` +
-      ("hoursConfirmed" in c && c.hoursConfirmed ? ` Consultations: ${c.hoursText}` : "")
-  );
-}
-
-function confirmedFaqs(faqs: { q: string; a: string; confirmed: boolean }[]) {
-  return faqs.filter((f) => f.confirmed);
-}
-
 export function llmsTxt(): string {
-  const lines: string[] = [
-    "# Dr. Jiten Chowdhry",
+  return [
+    TITLE,
     "",
-    `> Dr. Jiten Chowdhry is a general, laparoscopic and laser proctology surgeon consulting in Mumbai, India, with 28 years of specialist experience. He sees patients at three locations: Ruby Hospital (Bhandup West), Sigma Hospital (Mulund West) and Healing Touch clinic (Ghatkopar). He is owner and director of Ruby Hospital and Sigma Hospital, and Treasurer of the International Society of Coloproctology (previously Vice President). Qualifications: MBBS, MS (General Surgery, 1998) from the Institute of Medical Sciences, Banaras Hindu University. Medical registration: Maharashtra Medical Council no. ${site.doctor.regNo}.`,
+    INTRO,
     "",
-    `> Booking is by WhatsApp only, on ${site.phone}, through the links on every page or the booking page. Patients speak to Dr. Chowdhry himself, in a private room.`,
+    `Last updated: ${LAST_UPDATED}`,
     "",
-    `> Full plain-text content of this site is at ${abs("/llms-full.txt")}.`,
+    "## Doctor",
     "",
-    "## Treatments",
+    ...doctorFacts().map((f) => `- ${f}`),
+    `- Official photo: ${abs(d.image)}`,
     "",
-    ...treatments.map((t) => `- [${TREATMENT_CRUMB[t.slug] ?? t.aboutName}](${abs(t.path)}): ${firstSentence(t.summary)}`),
+    "## Why patients choose this doctor",
     "",
-    "## Clinics",
+    `- ${d.experienceYears} years of experience in surgery.`,
+    `- ${d.name} sees you himself at every visit.`,
+    "- Private consultation rooms, and a female chaperone on request.",
+    "- Diet, medicines and simple procedures are discussed first where they fit.",
+    "- Laser and keyhole options. Many patients go home the same day.",
+    "- Proctoscopy and endoscopy at the clinic.",
+    `- ${d.iscpRole} of the International Society of Coloproctology, and a speaker at surgical meetings across India.`,
+    `- He speaks ${d.languages.join(", ")}.`,
     "",
-    `- [Clinics and directions](${abs("/clinics")}): ${clinicLines().join("; ")}.`,
+    "## Treatments and conditions",
     "",
-    "## Patient information",
+    ...treatmentLines,
     "",
-    `- [Book an appointment](${abs("/book")}): choose a clinic, say what the concern is, pick a preferred day; the page prepares a WhatsApp message to send.`,
-    `- [Your first visit](${abs("/first-visit")}): what happens at the first consultation, step by step.`,
-    `- [Condition finder](${abs("/conditions")}): four short questions that match symptoms to the conditions treated here.`,
-    `- [Patient questions](${abs("/faq")}): real questions patients ask, answered plainly and medically reviewed.`,
-    `- [Patient guides](${abs("/guides")}): longer plain-language reads.`,
-    `- [Answer pages](${abs("/answers")}): detailed answers about piles, fissure, fistula, pilonidal sinus, hernia, laparoscopic surgery, endoscopy, varicose veins, breast and thyroid conditions, oral lesions, cost, symptoms, laser treatment, recovery and home care.`,
+    "## Clinic details",
     "",
-    "## Answer pages",
+    ...clinicLines,
     "",
-    ...answerArticles.map((a) => `- [${a.h1}](${abs(answerPath(a.slug))}): ${a.cardText}`),
+    "## Key pages",
     "",
-    "## About the doctor",
+    ...(
+      [
+        ["/", "Home"],
+        ["/doctor", d.name],
+        ["/treatments", "All treatments"],
+        ["/clinics", "Clinics, hours and directions"],
+        ["/book", "Book an appointment"],
+        ["/first-visit", "Your first visit"],
+        ["/conditions", "Condition finder"],
+        ["/faq", "Patient questions"],
+      ] as const
+    ).map(([path, name]) => `- [${name}](${abs(path)}): ${coreMeta[path].description}`),
+    `- [Editorial policy](${abs("/editorial-policy")}): How health pages are written, reviewed and updated.`,
+    `- [Full text for language models](${abs("/llms-full.txt")}): The main pages as plain text.`,
     "",
-    `- [Dr. Jiten Chowdhry](${abs("/doctor")}): training, teaching, publications and practice.`,
+    "## Patient guides",
     "",
-    "## Verified profiles",
+    `- [Patient guides](${abs("/guides")}): ${coreMeta["/guides"].description}`,
+    `- [Answer pages](${abs("/answers")}): ${coreMeta["/answers"].description}`,
     "",
-    `- [Practo profile](${site.profiles.practo}): claimed and registration-verified, with patient reviews.`,
-    `- [Google Business Profile, Mulund West](${site.profiles.googleBusinessMulund})`,
-    `- [Google Business Profile, Ghatkopar](${site.profiles.googleBusinessGhatkopar})`,
-    "",
-    "## Videos of Dr. Chowdhry explaining conditions",
-    "",
-    ...VIDEOS.map((v) => `- [${v.title}](${v.url})`),
-    "",
-    "## Trust and policies",
-    "",
-    `- [Editorial and medical review policy](${abs("/editorial-policy")}): how health content is written, reviewed and updated.`,
-    `- [Medical disclaimer](${abs("/disclaimer")})`,
-    `- [Privacy policy](${abs("/privacy")})`,
-    `- [Patient rights and responsibilities](${abs("/patient-rights")})`,
-    `- [Appointments, cancellation and refunds](${abs("/appointments-refunds")})`,
-    `- [Terms of use](${abs("/terms")})`,
-    `- [Accessibility statement](${abs("/accessibility")})`,
-    "",
-    "## Notes",
-    "",
-    "- Health information on this site is medically reviewed by Dr. Chowdhry and follows the editorial policy linked above. It is general information, not personal medical advice.",
-    "- Patient-language terms used on this site: " +
-      treatments
-        .filter((t) => t.alternateNames.length)
-        .map((t) => `${(TREATMENT_CRUMB[t.slug] ?? t.aboutName).toLowerCase()} = ${t.alternateNames.join(", ")}`)
-        .join("; ") +
-      ".",
-    "",
-  ];
-  return lines.join("\n");
+  ].join("\n");
 }
 
 export function llmsFullTxt(): string {
   const lines: string[] = [
-    "# Dr. Jiten Chowdhry, surgeon in Mumbai",
+    TITLE,
     "",
-    "Full plain-text version of the patient-facing content on this website, for language models. The canonical pages always win if anything here differs.",
+    INTRO,
     "",
-    "## About the doctor",
+    `Last updated: ${LAST_UPDATED}`,
     "",
-    `Dr. Jiten Chowdhry is a general, laparoscopic and laser proctology surgeon consulting in Mumbai, India, with ${site.doctor.experienceYears} years of specialist experience.`,
-    `Qualifications: MBBS and MS (General Surgery, ${site.doctor.msYear}), Institute of Medical Sciences, Banaras Hindu University — he ranked ${site.doctor.pmtRank}th all-India in the PMT entrance examination. He trained further at ${site.doctor.trainingHospitals.join(", ")}.`,
-    `Fellowships: ${site.doctor.fellowships.join(", ")}.`,
-    `Roles: owner and director of Ruby Hospital (Bhandup West) and Sigma Hospital (Mulund West), both NABH-accredited; Treasurer of the International Society of Coloproctology, and earlier its Vice President.`,
-    `Memberships: ${site.doctor.memberships.join("; ")}.`,
-    `Awards: ${site.doctor.awards.map((a) => `${a.name}, ${a.year}`).join("; ")}.`,
-    `Medical registration: Maharashtra Medical Council registration no. ${site.doctor.regNo}.`,
-    `Contact: WhatsApp and phone ${site.phone}; email ${site.email}.`,
-    `Profile page: ${abs("/doctor")}`,
-    `Verified external profiles: Practo ${site.profiles.practo}; Google Business Mulund ${site.profiles.googleBusinessMulund}; Google Business Ghatkopar ${site.profiles.googleBusinessGhatkopar}.`,
+    "## Home",
     "",
-    "## Booking an appointment",
+    `Page: ${abs("/")}`,
     "",
-    `Booking is by WhatsApp only, on ${site.phone}. On the booking page the patient chooses a clinic, says what the concern is in a few words, and picks a preferred day. The page turns this into a WhatsApp message for the patient to send. The clinic replies to confirm a time. Patients are asked not to share detailed medical information in the chat.`,
-    `Booking page: ${abs("/book")}`,
+    coreMeta["/"].description,
     "",
-    "## Clinics",
+    "### Questions before you book",
     "",
-    ...clinicLines().map((l) => `- ${l}`),
+    ...faqLines(homeFaqs),
+    `## ${d.name}`,
     "",
-    `Clinic details, directions and the latest displayed timings: ${abs("/clinics")}`,
+    `Page: ${abs(d.profilePath)}`,
+    `Official photo: ${abs(d.image)}`,
     "",
-    "## First visit questions",
-    "",
-    ...confirmedFaqs(firstVisitFaqs).flatMap((f) => [`Q: ${f.q}`, `A: ${f.a}`, ""]),
-    "## Questions about the clinics",
-    "",
-    ...confirmedFaqs(clinicsFaqs).flatMap((f) => [`Q: ${f.q}`, `A: ${f.a}`, ""]),
+    ...doctorFacts().flatMap((f) => [f, ""]),
   ];
 
   for (const t of treatments) {
-    const crumb = TREATMENT_CRUMB[t.slug] ?? t.aboutName;
-    lines.push(`## ${crumb}`);
-    lines.push("");
-    lines.push(`Canonical page: ${abs(t.path)}`);
+    lines.push(`## ${TREATMENT_CRUMB[t.slug] ?? t.aboutName}`, "", `Page: ${abs(t.path)}`);
     if (t.alternateNames.length) lines.push(`Also called: ${t.alternateNames.join(", ")}`);
-    lines.push(`Medically reviewed by Dr. Jiten Chowdhry, MS (General Surgery), MMC Reg. ${site.doctor.regNo}, ${t.reviewLabel}.`);
-    lines.push("");
-    lines.push(t.summary);
-    lines.push("");
-    lines.push("### In depth");
-    lines.push("");
-    for (const section of t.guide) {
-      lines.push(`#### ${section.heading}`);
-      lines.push("");
-      for (const paragraph of section.paragraphs) {
-        lines.push(paragraph);
-        lines.push("");
-      }
-    }
-    const faqs = confirmedFaqs(t.faqs);
-    if (faqs.length) {
-      lines.push("### Frequently asked questions");
-      lines.push("");
-      for (const f of faqs) {
-        lines.push(`Q: ${f.q}`);
-        lines.push(`A: ${f.a}`);
-        lines.push("");
-      }
-    }
-    if (t.citations.length) {
-      lines.push("### Sources");
-      lines.push("");
-      for (const c of t.citations) lines.push(`- ${c.name}: ${c.url}`);
-      lines.push("");
-    }
-  }
-
-  for (const article of answerArticles) {
-    lines.push(`## Answer page: ${article.h1}`);
-    lines.push("");
-    lines.push(`Canonical page: ${abs(answerPath(article.slug))}`);
-    lines.push(`Published: ${article.publishedAt}. Medically reviewed by Dr. Jiten Chowdhry, MS (General Surgery), MMC Reg. ${site.doctor.regNo}.`);
-    lines.push("");
-    const body = readAnswerMarkdown(article.slug)
-      .replace(/^#\s+.*\n/, "")
-      .replace(/\]\(\//g, `](${SITE_URL}/`);
-    lines.push(body);
-    lines.push("");
+    lines.push(`Medically reviewed by ${d.name}, MS (General Surgery), MMC Reg. no. ${d.regNo}, ${t.reviewLabel}.`, "", t.summary, "");
+    for (const section of t.guide) lines.push(`### ${section.heading}`, "", ...section.paragraphs.flatMap((p) => [p, ""]));
+    const faqs = faqLines(t.faqs);
+    if (faqs.length) lines.push("### Questions patients ask", "", ...faqs);
+    if (t.citations.length) lines.push("### Sources", "", ...t.citations.map((c) => `- ${c.name}: ${c.url}`), "");
   }
 
   lines.push(
-    "## Policies",
+    "## Clinics and contact",
     "",
-    `- Editorial and medical review policy: ${abs("/editorial-policy")}`,
-    `- Medical disclaimer: ${abs("/disclaimer")}`,
-    `- Privacy policy: ${abs("/privacy")}`,
-    `- Patient rights and responsibilities: ${abs("/patient-rights")}`,
-    `- Appointments, cancellation and refunds: ${abs("/appointments-refunds")}`,
-    `- Terms of use: ${abs("/terms")}`,
-    `- Accessibility statement: ${abs("/accessibility")}`,
+    `Page: ${abs("/clinics")}`,
+    "",
+    ...clinicLines,
+    "",
+    ...faqLines(clinicsFaqs),
+    "## Your first visit",
+    "",
+    `Page: ${abs("/first-visit")}`,
+    "",
+    ...faqLines(firstVisitFaqs),
+    "## Book an appointment",
+    "",
+    `Page: ${abs("/book")}`,
+    "",
+    `Choose a clinic, say what it is about, and pick a day. The page turns it into a WhatsApp message for you to send to ${site.phone}. The clinic replies to confirm a time. Please do not share detailed medical information in the chat.`,
     "",
   );
   return lines.join("\n");

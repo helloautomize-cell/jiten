@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { site, whatsappUrl } from "@/lib/site-config";
+import { clinicHours, homeFaqs, locsHtml, photoDotsHtml, photosHtml, pinsHtml, servicesHtml, visitHtml, weekHtml } from "@/content/seo/home";
 /* Converted from the approved HTML preview. Edit the markup here; styles live in /styles. */
 export default function HomePage() {
   return (
@@ -8,14 +9,14 @@ export default function HomePage() {
       <div className="wrap hgrid">
         <div className="hxl">
           <span className="status" id="status"><i /><span id="statusT">{"Checking today's hours"}</span></span>
-          <h1 id="h1">{"The problems people find hard to say "}<em>out loud</em>, heard calmly.</h1>
-          <p className="lead">{"Close to three decades as a general, laparoscopic and laser proctology surgeon in Mumbai. You speak to "}<b>Dr. Jiten Chowdhry himself</b>{", in a private room, at his Healing Touch clinics. "}</p>
+          <h1 id="h1">{"General, laparoscopic and laser surgeon in "}<em>Mumbai</em></h1>
+          <p className="lead">{"28 years of experience as a general, laparoscopic and laser proctology surgeon in Mumbai. You speak to "}<b>Dr. Jiten Chowdhry himself</b>{", in a private room, at his Healing Touch clinics. "}</p>
           <div className="hrow"><a className="btn b1" href={whatsappUrl("booking an appointment")} target="_blank" rel="noopener"><svg><use href="#i-wa" /></svg>Book on WhatsApp</a><a className="btn b2" href="#finder">{"Find what's bothering you"}<svg><use href="#i-arrow" /></svg></a></div>
           <div className="hxq"><small>Most people come in for</small><nav aria-label="Common conditions"><a href="/piles"><svg><use href="#t-piles" /></svg>Piles</a><a href="/fissure"><svg><use href="#t-fissure" /></svg>Fissure</a><a href="/fistula"><svg><use href="#t-fistula" /></svg>Fistula</a><a href="/hernia"><svg><use href="#t-hernia" /></svg>Hernia</a><a href="/gallstones"><svg><use href="#t-gall" /></svg>Gallstones</a><a href="/varicose-veins"><svg><use href="#t-vein" /></svg>Varicose veins</a></nav></div>
 </div>
         <div className="hxr rv" style={{ "--d": ".35s" } as CSSProperties}>
           <div className="hxbg" aria-hidden="true"><svg viewBox="0 0 400 400"><circle cx="200" cy="200" r="150" fill="none" stroke="#C8DD4F" strokeWidth="1" strokeDasharray="2 8" /><circle cx="200" cy="200" r="196" fill="none" stroke="#C8DD4F" strokeWidth="1" opacity=".5" /></svg></div>
-          <figure className="hxp"><img src="/img/dr-portrait.jpg" alt="Dr. Jiten Chowdhry in a white coat at his clinic desk" fetchPriority="high" /><figcaption><b>Dr. Jiten Chowdhry</b><span>MBBS, MS (General Surgery), FMAS, FICS (USA)</span><span className="hxreg">MMC Reg. no. 31744</span></figcaption></figure>
+          <figure className="hxp"><img src="/img/dr-jiten-chowdhry-general-laser-surgeon-mumbai.webp" width={1200} height={1200} alt="Dr. Jiten Chowdhry, general and laser surgeon in Mumbai" fetchPriority="high" /><figcaption><b>Dr. Jiten Chowdhry</b><span>MBBS, MS (General Surgery), FMAS, FICS (USA)</span><span className="hxreg">MMC Reg. no. 31744</span></figcaption></figure>
 </div>
 </div>
       <div className="wrap"><div className="hxs rv">
@@ -34,8 +35,8 @@ export default function HomePage() {
     <section className="band">
       <div className="wrap">
         <div className="sh">
-          <div className="rv"><span className="eye">Why patients come here</span><h2>{"A quiet room. A surgeon who "}<em>explains</em>.</h2></div>
-          <p className="rv" style={{ "--d": ".15s" } as CSSProperties}>Many people live with bleeding, pain or a lump for months because the subject feels awkward. The clinic is built around making that first conversation easy.</p>
+          <div className="rv"><span className="eye">Why patients come here</span><h2>{"A private room and a surgeon who "}<em>explains</em></h2></div>
+          <p className="rv" style={{ "--d": ".15s" } as CSSProperties}>Many people live with bleeding, pain or a lump for months because they feel shy to talk about it. The clinic makes that first talk easy.</p>
 </div>
         <div className="bento">
           <div className="tile t-a rv">
@@ -53,7 +54,7 @@ export default function HomePage() {
 </section>
     <section className="band alt" id="story">
       <div className="wrap">
-        <div className="sh"><div className="rv"><span className="eye">Your first visit</span><h2>{"Listen. Look. "}<em>Plan.</em></h2></div><p className="rv" style={{ "--d": ".15s" } as CSSProperties}>{"Step inside the consultation room. Tap a step, or let it play. Most first visits take about twenty minutes. "}</p></div>
+        <div className="sh"><div className="rv"><span className="eye">Your first visit</span><h2>{"What happens at your "}<em>first visit</em></h2></div><p className="rv" style={{ "--d": ".15s" } as CSSProperties}>{"See what happens in the consultation room. Tap a step, or let it play. Most first visits take about twenty minutes. "}</p></div>
         <div className="jr rv" id="jr" data-k="0">
           <div className="jtabs" role="tablist" aria-label="Consultation steps">
             <button role="tab" aria-selected="true" aria-controls="jp0" id="jt0" data-k="0"><small>Step 01 · about 8 min</small><b>He listens</b><i /></button>
@@ -70,13 +71,13 @@ export default function HomePage() {
             <div className="jtext">
               <div className="jp on" role="tabpanel" id="jp0" aria-labelledby="jt0"><div className="n">01</div><h3>{"He listens "}<em>first</em>.</h3><p>You explain what you have noticed, for how long, and what you have already tried. Nothing is too small or too awkward to mention.</p>
                 <ul><li style={{ "--o": "0" } as CSSProperties}><svg><use href="#i-chat" /></svg>Your symptoms, in your own words</li><li style={{ "--o": "1" } as CSSProperties}><svg><use href="#i-path" /></svg>Bowel habits, diet and work routine</li><li style={{ "--o": "2" } as CSSProperties}><svg><use href="#i-cal" /></svg>Earlier reports and medicines</li></ul>
-                <div className="ask"><b>You can ask</b>“Could this be something serious?” He will tell you honestly what he thinks, and why.</div></div>
+                <div className="ask"><b>You can ask</b>"Could this be something serious?" He will tell you honestly what he thinks, and why.</div></div>
               <div className="jp" role="tabpanel" id="jp1" aria-labelledby="jt1" hidden><div className="n">02</div><h3>{"A gentle, private "}<em>look</em>.</h3><p>Dr. Chowdhry explains each step before he does it. Most anorectal problems can be seen in a short examination in the clinic room.</p>
                 <ul><li style={{ "--o": "0" } as CSSProperties}><svg><use href="#i-lock" /></svg>Behind a curtain, with a chaperone if you wish</li><li style={{ "--o": "1" } as CSSProperties}><svg><use href="#i-scope" /></svg>Proctoscopy or scans only when they change the plan</li><li style={{ "--o": "2" } as CSSProperties}><svg><use href="#i-team" /></svg>What he finds, shown and explained</li></ul>
-                <div className="ask"><b>You can ask</b>“Will this hurt?” Most examinations cause mild discomfort at most, and you can ask him to stop at any time.</div></div>
+                <div className="ask"><b>You can ask</b>"Will this hurt?" Most examinations cause mild discomfort at most, and you can ask him to stop at any time.</div></div>
               <div className="jp" role="tabpanel" id="jp2" aria-labelledby="jt2" hidden><div className="n">03</div><h3>{"A plan you "}<em>understand</em>.</h3><p>You leave knowing what the problem is, what the choices are, and what each one means for your work and family.</p>
                 <ul><li style={{ "--o": "0" } as CSSProperties}><svg><use href="#i-path" /></svg>Simple measures first, where they are enough</li><li style={{ "--o": "1" } as CSSProperties}><svg><use href="#i-hernia" /></svg>If a procedure helps: what it involves, and recovery time</li><li style={{ "--o": "2" } as CSSProperties}><svg><use href="#i-cal" /></svg>A written plan and a follow-up date</li></ul>
-                <div className="ask"><b>You can ask</b>“When can I go back to work?” You get a personal estimate before you decide anything.</div></div>
+                <div className="ask"><b>You can ask</b>"When can I go back to work?" You get a personal estimate before you decide anything.</div></div>
 </div>
 </div>
           <div className="jfoot"><span>Arrive</span><span className="tl"><i id="jtl" /></span><span>Leave with a plan</span><button type="button" id="jplay" aria-pressed="false">Pause</button></div>
@@ -86,8 +87,8 @@ export default function HomePage() {
     <section className="band dark" id="explain">
       <div className="wrap">
         <span className="eye rv">Often confused</span>
-        <h2 className="rv">{"Piles, fissure, fistula. "}<em>Three</em>{" different problems."}</h2>
-        <p className="lead rv" style={{ "--d": ".1s", marginTop: "20px" } as CSSProperties}>They happen in the same few centimetres and are often called by one name. They need different care, which is why the examination matters.</p>
+        <h2 className="rv">{"Piles, fissure and fistula are three "}<em>different</em>{" problems"}</h2>
+        <p className="lead rv" style={{ "--d": ".1s", marginTop: "20px" } as CSSProperties}>They happen in the same small area, and people often call them all piles. Each one needs different care, so the examination matters.</p>
         <div className="exp">
           <div className="fig2 rv" id="fig" data-k="piles" aria-hidden="true">
             <svg viewBox="0 0 600 600" fill="none" strokeLinecap="round"><use href="#xsBase" /><g className="hl k-piles"><use href="#xsPiles" /><path d="M346 340 L420 300" stroke="#C8DD4F" strokeWidth="1.4" /><text className="lbh" x="424" y="298">internal piles</text><path d="M232 520 L170 560" stroke="#C8DD4F" strokeWidth="1.4" /><text className="lbh" x="60" y="575">external pile</text></g><g className="hl k-fissure"><use href="#xsFissure" /><text className="lbh" x="420" y="478">a small tear,</text><text className="lbh" x="420" y="495">magnified</text></g><g className="hl k-fistula"><use href="#xsFistula" /><path d="M256 372 L200 300" stroke="#C8DD4F" strokeWidth="1.4" /><text className="lbh" x="62" y="296">inner opening</text><text className="lbh" x="62" y="430">old abscess</text><path d="M150 434 L162 458" stroke="#C8DD4F" strokeWidth="1.4" /><text className="lbh" x="62" y="575">opening on the skin</text><path d="M110 560 L114 530" stroke="#C8DD4F" strokeWidth="1.4" /></g><g className="base-labels"><text className="lb" x="300" y="14" textAnchor="middle">rectum</text><path d="M215 200 L150 180" stroke="#F4F1E6" strokeOpacity=".5" strokeWidth="1" /><text className="lb" x="56" y="176">internal</text><text className="lb" x="56" y="192">sphincter</text><path d="M420 330 L470 262" stroke="#F4F1E6" strokeOpacity=".5" strokeWidth="1" /><text className="lb" x="464" y="242">external</text><text className="lb" x="464" y="258">sphincter</text><path d="M258 384 L150 384" stroke="#F4F1E6" strokeOpacity=".5" strokeWidth="1" /><text className="lb" x="56" y="380">dentate</text><text className="lb" x="56" y="396">line</text></g></svg>
@@ -98,7 +99,7 @@ export default function HomePage() {
               <button role="tab" aria-selected="false" aria-controls="p-fissure" id="t-fissure" data-k="fissure" tabIndex={-1}>Fissure</button>
               <button role="tab" aria-selected="false" aria-controls="p-fistula" id="t-fistula" data-k="fistula" tabIndex={-1}>Fistula</button>
 </div>
-            <div className="meter" role="img" aria-label="Typical weekly consulting pattern across the three clinics">
+            <div className="meter" role="img" aria-label="Typical bleeding, pain and discharge">
               <div><small>Bleeding</small><span data-m="b"><i /><i /><i /></span><em id="mb" /></div>
               <div><small>Pain</small><span data-m="p"><i /><i /><i /></span><em id="mp" /></div>
               <div><small>Discharge</small><span data-m="d"><i /><i /><i /></span><em id="md" /></div>
@@ -124,42 +125,42 @@ export default function HomePage() {
             <div className="ans" id="ans" aria-live="polite" />
 </div>
 </div>
-        <div className="sh" style={{ marginBottom: "34px" } as CSSProperties}><div className="rv"><span className="eye">Treatments</span><h2>{"What Dr. Chowdhry "}<em>treats</em>.</h2></div><p className="rv" style={{ "--d": ".15s" } as CSSProperties}>Each treatment starts with the same unhurried consultation. Surgery is one option among several, never the default.</p></div>
-        <div id="services" className="svc2" />
+        <div className="sh" style={{ marginBottom: "34px" } as CSSProperties}><div className="rv"><span className="eye">Treatments</span><h2>{"What Dr. Chowdhry "}<em>treats</em>.</h2></div><p className="rv" style={{ "--d": ".15s" } as CSSProperties}>Each treatment starts with the same calm consultation. Surgery is one option, and it is not always needed.</p></div>
+        <div id="services" className="svc2" dangerouslySetInnerHTML={{ __html: servicesHtml }} />
         <div className="rv" style={{ marginTop: "30px", display: "flex", justifyContent: "center" } as CSSProperties}><a className="btn b2" href="/treatments">See all 11 treatments<svg><use href="#i-arrow" /></svg></a></div>
 </div>
 </section>
     <section className="band alt" id="clinic">
       <div className="wrap">
-        <div className="sh"><div className="rv"><span className="eye">The clinics</span><h2>{"A real clinic, not a "}<em>stock</em>{" photo."}</h2></div><p className="rv" style={{ "--d": ".15s" } as CSSProperties}>{"Healing Touch clinics in Bhandup, Mulund and Ghatkopar, close to the Eastern Express Highway and the Central line. "}</p></div>
+        <div className="sh"><div className="rv"><span className="eye">The clinics</span><h2>{"Our clinics in "}<em>Mumbai</em></h2></div><p className="rv" style={{ "--d": ".15s" } as CSSProperties}>{"Healing Touch clinics in Bhandup, Mulund and Ghatkopar, close to the Eastern Express Highway and the Central line. "}</p></div>
         <div className="cb">
-          <div className="c-photo rv"><img src="/img/clinic-exterior.jpg" alt="Entrance of Sigma Hospital in Mulund West with its signboard" id="par" /><div className="cap"><span>Sigma Hospital entrance, Mulund West</span><span>{"Lift access "}</span></div></div>
+          <div className="c-photo rv"><img src="/img/clinic-exterior.webp" width={1100} height={619} alt="Entrance of Sigma Hospital in Mulund West with its signboard" loading="lazy" id="par" /><div className="cap"><span>Sigma Hospital entrance, Mulund West</span><span>{"Lift access "}</span></div></div>
           <div className="c-hours rv">
             <div className="mini"><p>Consulting hours</p></div>
-            <h3 id="hTitle">This week</h3>
-            <div className="loc" role="group" aria-label="Clinic" id="locs" />
-            <div className="week" id="week" />
-            <div className="addr" id="addr" />
+            <h3 id="hTitle">{clinicHours[0].full}</h3>
+            <div className="loc" role="group" aria-label="Clinic" id="locs" dangerouslySetInnerHTML={{ __html: locsHtml(0) }} />
+            <div className="week" id="week" dangerouslySetInnerHTML={{ __html: weekHtml(0) }} />
+            <div className="addr" id="addr">{clinicHours[0].a}</div>
 </div>
           <div className="c-fac rv"><div className="mini"><p>Under one roof</p></div><ul><li>Consultation and examination rooms</li><li>Operation theatre with day-care beds</li><li>Endoscopy and colonoscopy</li><li>Ultrasound and lab tests</li><li>Pharmacy</li></ul></div>
-          <div className="c-ph2 rv" style={{ "--d": ".1s" } as CSSProperties}><img src="/img/room-consult2.jpg" alt="The consultation room, one patient at a time" /><div className="cap"><span>The consultation room</span><span>One patient at a time</span></div></div>
-          <div className="c-quote rv" style={{ "--d": ".2s" } as CSSProperties}><q>{"“Most patients wait far too long because they feel "}<em>embarrassed</em>. I would rather see you early.”</q><small>{"Dr. Jiten Chowdhry "}</small></div>
+          <div className="c-ph2 rv" style={{ "--d": ".1s" } as CSSProperties}><img src="/img/room-consult2.webp" width={1100} height={733} alt="The consultation room, one patient at a time" loading="lazy" /><div className="cap"><span>The consultation room</span><span>One patient at a time</span></div></div>
+          <div className="c-quote rv" style={{ "--d": ".2s" } as CSSProperties}><q>{"\"Most patients wait far too long because they feel "}<em>embarrassed</em>. I would rather see you early."</q><small>{"Dr. Jiten Chowdhry "}</small></div>
 </div>
 </div>
 </section>
     <section className="band" id="doctor">
       <div className="wrap doc">
         <div className="dphoto rv">
-          <div className="pf"><img src="/img/ot.jpg" alt="Dr. Chowdhry at work in the operation theatre" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" } as CSSProperties} /></div>
+          <div className="pf"><img src="/img/ot.webp" width={1100} height={825} alt="Operation theatre with surgical lights" loading="lazy" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" } as CSSProperties} /></div>
           <div className="sub">
-            <figure><img src="/img/talk-bhu.jpg" alt="Dr. Chowdhry speaking at a Surgical Society of Thane meeting" loading="lazy" /><figcaption>Speaking at a surgical society meeting</figcaption></figure>
-            <figure><img src="/img/with-kalam.jpg" alt="Dr. Chowdhry greeting Dr. A. P. J. Abdul Kalam" loading="lazy" /><figcaption>With Dr. A. P. J. Abdul Kalam</figcaption></figure>
+            <figure><img src="/img/talk-bhu.webp" width={926} height={613} alt="Dr. Chowdhry speaking at a Surgical Society of Thane meeting" loading="lazy" /><figcaption>Speaking at a surgical society meeting</figcaption></figure>
+            <figure><img src="/img/with-kalam.webp" width={962} height={1100} alt="Dr. Chowdhry greeting Dr. A. P. J. Abdul Kalam" loading="lazy" /><figcaption>With Dr. A. P. J. Abdul Kalam</figcaption></figure>
 </div>
 </div>
         <div>
           <span className="eye rv">Meet your surgeon</span>
           <h2 className="rv">{"Dr. Jiten "}<em>Chowdhry</em></h2>
-          <p className="lead rv" style={{ marginTop: "18px" } as CSSProperties}>{"General, laparoscopic and laser surgeon with a special interest in coloproctology, the care of the rectum and anus. He trained at Banaras Hindu University and in Mumbai's large public hospitals, and now runs the Healing Touch clinics."}</p>
+          <p className="lead rv" style={{ marginTop: "18px" } as CSSProperties}>{"He is a general, laparoscopic and laser surgeon. His special interest is coloproctology, the care of the rectum and anus. He trained at Banaras Hindu University and in Mumbai's large public hospitals, and now runs the Healing Touch clinics."}</p>
           <div className="grid rv">
             <div><small>Qualifications</small><b>MBBS, MS (General Surgery), IMS-BHU</b></div>
             <div><small>Fellowships</small><b>FMAS, FICS (USA), FIAGES, FALS (Hernia)</b></div>
@@ -175,27 +176,26 @@ export default function HomePage() {
             <div><b>Least needed</b>The smallest step that will work, before anything bigger.</div>
             <div><b>Stay close</b>He sees you again after surgery, not only on the day.</div>
 </div>
-          <p style={{ fontSize: "13.5px", color: "var(--ink2)", marginTop: "14px" } as CSSProperties}>{"Principles drafted from the old website. "}</p>
 </div>
 </div>
 </section>
     <section className="band alt" id="podium" style={{ paddingBottom: "clamp(48px,6vw,80px)" } as CSSProperties}>
       <div className="wrap ch">
-        <div className="rv"><span className="eye">Teaching and recognition</span><h2>{"On the "}<em>podium</em>.</h2></div>
+        <div className="rv"><span className="eye">Teaching and recognition</span><h2>{"Talks and "}<em>awards</em></h2></div>
         <div className="nav2"><button type="button" id="prev" aria-label="Previous photo"><svg style={{ transform: "rotate(180deg)" } as CSSProperties}><use href="#i-arrow" /></svg></button><button type="button" id="next" aria-label="Next photo"><svg><use href="#i-arrow" /></svg></button></div>
 </div>
-      <div className="car" id="car" tabIndex={0} role="region" aria-label="Photos of talks and awards" />
-      <div className="dots" id="dots" aria-hidden="true" />
+      <div className="car" id="car" tabIndex={0} role="region" aria-label="Photos of talks and awards" dangerouslySetInnerHTML={{ __html: photosHtml }} />
+      <div className="dots" id="dots" aria-hidden="true" dangerouslySetInnerHTML={{ __html: photoDotsHtml }} />
 </section>
     <section className="band" id="plan">
       <div className="wrap">
-        <div className="sh"><div className="rv"><span className="eye">Plan your visit</span><h2>{"From one message to a "}<em>plan</em>.</h2></div><p className="rv" style={{ "--d": ".15s" } as CSSProperties}>See how booking works, step by step. It plays on its own, or tap any step.</p></div>
+        <div className="sh"><div className="rv"><span className="eye">Plan your visit</span><h2>{"How to "}<em>book</em>{" your visit"}</h2></div><p className="rv" style={{ "--d": ".15s" } as CSSProperties}>See how booking works, step by step. It plays on its own, or tap any step.</p></div>
         <div className="pv" id="pv">
           <div className="rv" style={{ position: "relative", paddingBottom: "40px" } as CSSProperties}>
             <div className="phone" aria-hidden="true">
               <div className="notch" />
               <div className="scr">
-                <div className="top"><img src="/img/logo-healing-touch.png" alt="" /><div><b>Healing Touch Clinic</b><small id="pstat">online</small></div></div>
+                <div className="top"><img src="/img/logo-healing-touch.webp" width={254} height={257} alt="" /><div><b>Healing Touch Clinic</b><small id="pstat">online</small></div></div>
                 <div className="chat" id="chat" />
                 <div className="inp"><span>Message</span><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 20l18-8L3 4v6l12 2-12 2z" /></svg></i></div>
 </div>
@@ -225,37 +225,38 @@ export default function HomePage() {
 </section>
     <section className="band alt" id="guides">
       <div className="wrap">
-        <div className="sh"><div className="rv"><span className="eye">Guides and videos</span><h2>{"Read before you "}<em>worry</em>.</h2></div><p className="rv" style={{ "--d": ".15s" } as CSSProperties}>Plain-language guides written and checked by Dr. Chowdhry.</p></div>
+        <div className="sh"><div className="rv"><span className="eye">Guides and videos</span><h2>{"Guides and videos for "}<em>patients</em></h2></div><p className="rv" style={{ "--d": ".15s" } as CSSProperties}>Short guides in simple words, checked by Dr. Chowdhry.</p></div>
         <div className="lib">
-          <article className="g feat rv"><div className="gi"><img src="/img/talk-worldcon-2025.jpg" alt="" style={{ width: "100%", height: "100%", objectFit: "cover" } as CSSProperties} /><div className="play"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z" /></svg></span></div></div><div className="gb"><small>{"Video · 6 min "}</small><h3><a href="#guides" style={{ textDecoration: "none" } as CSSProperties}>Piles, fissure or fistula: how to tell the difference</a></h3><p>Dr. Chowdhry explains the three conditions and when to see a doctor.</p></div></article>
-          <article className="g rv" style={{ "--d": ".1s" } as CSSProperties}><div className="gi"><div className="ph"><svg><use href="#i-hernia" /></svg>Guide illustration</div></div><div className="gb"><small>Guide · 5 min read</small><h3><a href="#guides" style={{ textDecoration: "none" } as CSSProperties}>A bulge in the groin: is it a hernia?</a></h3><p>What a hernia is, and why it should not be ignored.</p></div></article>
-          <article className="g rv" style={{ "--d": ".2s" } as CSSProperties}><div className="gi"><div className="ph"><svg><use href="#i-piles" /></svg>Guide illustration</div></div><div className="gb"><small>Guide · 4 min read</small><h3><a href="#guides" style={{ textDecoration: "none" } as CSSProperties}>Constipation: the habit behind most anal problems</a></h3><p>Simple daily changes that help, and when they are not enough.</p></div></article>
+          <article className="g feat rv"><div className="gi"><img src="/img/talk-worldcon-2025.webp" width={1100} height={825} alt="" loading="lazy" style={{ width: "100%", height: "100%", objectFit: "cover" } as CSSProperties} /><div className="play"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z" /></svg></span></div></div><div className="gb"><small>Video on YouTube</small><h3><a href="https://www.youtube.com/watch?v=jRI3muCVhCA" target="_blank" rel="noopener" style={{ textDecoration: "none" } as CSSProperties}>Fissure and piles: a talk</a></h3><p>Dr. Chowdhry explains fissure and piles in simple words.</p></div></article>
+          <article className="g rv" style={{ "--d": ".1s" } as CSSProperties}><div className="gi"><div className="ph"><svg><use href="#i-hernia" /></svg></div></div><div className="gb"><small>Patient guide</small><h3><a href="/answers/hernia-symptoms-diagnosis" style={{ textDecoration: "none" } as CSSProperties}>A bulge in the groin: is it a hernia?</a></h3><p>What a hernia is, and why it should not be ignored.</p></div></article>
+          <article className="g rv" style={{ "--d": ".2s" } as CSSProperties}><div className="gi"><div className="ph"><svg><use href="#i-piles" /></svg></div></div><div className="gb"><small>Patient guide</small><h3><a href="/answers/piles-diet-home-care" style={{ textDecoration: "none" } as CSSProperties}>Piles diet and home care</a></h3><p>Simple daily changes that help, and when they are not enough.</p></div></article>
 </div>
+        <div className="rv" style={{ marginTop: "30px", display: "flex", justifyContent: "center" } as CSSProperties}><a className="btn b2" href="/guides">See all patient guides<svg><use href="#i-arrow" /></svg></a></div>
 </div>
 </section>
     <section className="band">
       <div className="wrap faq">
         <div className="rv"><span className="eye">Before you book</span><h2>{"Questions people "}<em>ask</em>.</h2><p className="lead" style={{ marginTop: "18px" } as CSSProperties}>Still unsure? Send your question on WhatsApp. Please do not share detailed medical information there.</p></div>
-        <div className="rv" id="faq" />
+        <div className="rv fq" id="faq">{homeFaqs.map((f) => <details key={f.q}><summary>{f.q}<i aria-hidden="true" /></summary><p>{f.a}</p></details>)}</div>
 </div>
 </section>
     <section className="dark cta">
       <svg className="bg" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#C8DD4F" strokeWidth="1"><circle cx="600" cy="250" r="160" opacity=".25" /><circle cx="600" cy="250" r="260" opacity=".16" /><circle cx="600" cy="250" r="380" opacity=".1" /><circle cx="600" cy="250" r="520" opacity=".06" /></svg>
       <div style={{ position: "relative" } as CSSProperties}>
         <span className="eye rv" style={{ justifyContent: "center" } as CSSProperties}>Ready when you are</span>
-        <h2 className="rv">{"The first step is a "}<em>conversation</em>.</h2>
+        <h2 className="rv">{"Book a visit with "}<em>Dr. Chowdhry</em></h2>
         <p className="lead rv" style={{ "--d": ".1s" } as CSSProperties}>Book a consultation with Dr. Chowdhry. The clinic confirms your time by WhatsApp or phone.</p>
         <div className="hrow rv" style={{ "--d": ".2s" } as CSSProperties}><a className="btn bl" href={whatsappUrl("booking an appointment")} target="_blank" rel="noopener"><svg><use href="#i-wa" /></svg>Book on WhatsApp</a><a className="btn b3" href={site.tel}><svg><use href="#i-call" /></svg>Call the clinic</a></div>
 </div>
 </section>
     <section className="band" id="visit">
       <div className="wrap">
-        <div className="sh"><div className="rv"><span className="eye">Visit us</span><h2>{"Find a "}<em>clinic</em>.</h2></div><p className="rv" style={{ "--d": ".15s" } as CSSProperties}>The map loads as you scroll to it, to keep the page fast. Addresses are always shown as text.</p></div>
+        <div className="sh"><div className="rv"><span className="eye">Visit us</span><h2>{"Find a "}<em>clinic</em>.</h2></div><p className="rv" style={{ "--d": ".15s" } as CSSProperties}>Choose the clinic that is closest to you. </p></div>
         <div className="visit">
-          <div className="vl" id="vlist" />
+          <div className="vl" id="vlist" dangerouslySetInnerHTML={{ __html: visitHtml }} />
           <div className="map rv">
-            <svg viewBox="0 0 600 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none"><rect width="600" height="460" fill="#ECF2E8" /><path d="M-20 120c120 40 200 10 320 60s200 120 320 100" stroke="#fff" strokeWidth="18" /><path d="M120 -20c20 160 70 300 40 500" stroke="#fff" strokeWidth="12" /><path d="M380 -20c-40 140 30 260 10 500" stroke="#fff" strokeWidth="14" /><path d="M-20 330c160-30 300 10 640-40" stroke="#fff" strokeWidth="8" /><path d="M520 -20c-60 80-40 200 20 300" stroke="#CFE3F0" strokeWidth="30" opacity=".7" /><g id="pins" /></svg>
-            <div className="mp"><span>Map placeholder. The live Google Map loads here as you scroll.</span><a href="/clinics" style={{ fontWeight: "700", color: "var(--accent)" } as CSSProperties}>Get directions</a></div>
+            <svg viewBox="0 0 600 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none"><rect width="600" height="460" fill="#ECF2E8" /><path d="M-20 120c120 40 200 10 320 60s200 120 320 100" stroke="#fff" strokeWidth="18" /><path d="M120 -20c20 160 70 300 40 500" stroke="#fff" strokeWidth="12" /><path d="M380 -20c-40 140 30 260 10 500" stroke="#fff" strokeWidth="14" /><path d="M-20 330c160-30 300 10 640-40" stroke="#fff" strokeWidth="8" /><path d="M520 -20c-60 80-40 200 20 300" stroke="#CFE3F0" strokeWidth="30" opacity=".7" /><g id="pins" dangerouslySetInnerHTML={{ __html: pinsHtml }} /></svg>
+            <div className="mp"><span>Simple map, not to scale</span><a href="/clinics" style={{ fontWeight: "700", color: "var(--accent)" } as CSSProperties}>Get directions</a></div>
 </div>
 </div>
 </div>

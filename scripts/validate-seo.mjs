@@ -16,10 +16,8 @@ async function get(path, headers = {}) {
 
 // ---- crawl all routes
 console.log(`validating ${BASE}\n`);
-const fs = await import("node:fs");
-// Route list extracted from lib/routes.ts so this script stays dependency-free.
-const routeSrc = fs.readFileSync(new URL("../lib/routes.ts", import.meta.url), "utf8");
-const routeList = [...routeSrc.matchAll(/"(\/[^"]*)"/g)].map((m) => m[1]);
+// Route list comes from the sitemap the server sends.
+const routeList = [...(await get("/sitemap.xml")).text.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
 
 const titles = new Map();
 const descs = new Map();
@@ -75,7 +73,7 @@ for (const p of ["/robots.txt", "/llms.txt", "/llms-full.txt", "/sitemap.xml", "
   }
   if (p === "/robots.txt") {
     check("robots no CONFIRM", !text.includes("CONFIRM"), "");
-    check("robots references llms.txt", text.includes("llms.txt"), "");
+    check("robots open to crawlers", /^Allow: \/$/m.test(text) && !/^Disallow: \/$/m.test(text), "");
     check("robots references sitemap", text.includes("sitemap.xml"), "");
   }
 }

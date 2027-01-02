@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { pageMetadata, seoTitle } from "@/lib/seo/meta";
+import { corePageMetadata } from "@/lib/seo/meta";
 import JsonLd from "@/components/JsonLd";
 import { treatmentGraph } from "@/lib/seo/schema";
 import GallstonesPage from "@/components/pages/GallstonesPage";
@@ -7,11 +7,7 @@ import PageScript from "@/components/PageScript";
 import "@/styles/treatment-base.css";
 import "@/styles/pages/gallstones.css";
 
-export const metadata: Metadata = pageMetadata({
-  path: "/gallstones",
-  title: seoTitle("Gallstones treatment in Mumbai"),
-  description: "Gallstones may cause pain after meals, nausea or complications. Learn when gallbladder surgery is advised and what recovery involves.",
-});
+export const metadata: Metadata = corePageMetadata("/gallstones");
 
 export default function Page() {
   return (

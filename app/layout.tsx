@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { preload } from "react-dom";
 import "@fontsource/instrument-serif/400.css";
 import "@fontsource/instrument-serif/400-italic.css";
 import "@fontsource/manrope/400.css";
@@ -14,23 +15,25 @@ import { DesktopQuickActions } from "@/components/site/DesktopQuickActions";
 import ShellScript from "@/components/ShellScript";
 import JsonLd from "@/components/JsonLd";
 import { site } from "@/lib/site-config";
+import { coreMeta, coreTitle } from "@/content/seo/core-meta";
 import { isIndexable } from "@/lib/seo/indexing";
 import { abs } from "@/lib/seo/url";
 import { siteWideGraph } from "@/lib/seo/schema";
 
+/* The two fonts used above the fold, preloaded so text does not jump when they arrive. */
+const preloadFonts = [
+  new URL("@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2", import.meta.url),
+  new URL("@fontsource/manrope/files/manrope-latin-400-normal.woff2", import.meta.url),
+].map(String);
+
 const gscVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION;
-const defaultTitle = "Dr. Jiten Chowdhry | General surgeon in Mumbai";
-const defaultDescription =
-  "General, laparoscopic and laser proctology surgeon in Mumbai. Consult Dr. Jiten Chowdhry in Mulund, Bhandup or Ghatkopar, with booking by WhatsApp.";
+const defaultTitle = coreTitle("/");
+const defaultDescription = coreMeta["/"].description;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: defaultTitle, template: "%s | Dr. Jiten Chowdhry" },
   description: defaultDescription,
-  alternates: {
-    canonical: "/",
-    languages: { "en-IN": "/", "x-default": "/" },
-  },
   openGraph: {
     type: "website",
     locale: "en_IN",
@@ -76,6 +79,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#0F3B35" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  for (const href of preloadFonts) preload(href, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   return (
     <html lang="en-IN" suppressHydrationWarning>
       <body>

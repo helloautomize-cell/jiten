@@ -88,3 +88,5 @@
   .answer-body h2{font-size:31px}
   .ameta span{width:100%}
 }
+
+.reltreat{margin:34px 0 0;padding-top:20px;border-top:1px solid var(--line)}.reltreat a{color:var(--accent);font-weight:700}

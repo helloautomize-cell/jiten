@@ -18,7 +18,7 @@ const conditionLabels: Record<string, { chip: string; title: string; intro: stri
   "pilonidal-sinus": { chip: "Pilonidal sinus", title: "Pilonidal sinus", intro: "A painful pit in the buttock cleft, near the tailbone." },
   hernia: { chip: "Hernia", title: "Hernia", intro: "A bulge through a weak spot in the tummy wall." },
   gallstones: { chip: "Gallstones", title: "Gallstones", intro: "Stones in the gallbladder causing pain under the right ribs." },
-  appendicitis: { chip: "Appendicitis", title: "Appendicitis", intro: "A swollen, infected appendix — an emergency." },
+  appendicitis: { chip: "Appendicitis", title: "Appendicitis", intro: "A swollen, infected appendix. This is an emergency." },
   "varicose-veins": { chip: "Varicose veins", title: "Varicose veins", intro: "Swollen, twisted leg veins." },
   "diabetic-foot": { chip: "Diabetic foot", title: "Diabetic foot", intro: "Wounds and ulcers in diabetes." },
   endoscopy: { chip: "Endoscopy", title: "Endoscopy and colonoscopy", intro: "A camera look inside the gut." },

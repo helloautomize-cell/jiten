@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { site } from "@/lib/site-config";
+import { site, whatsappUrl } from "@/lib/site-config";
 /* Converted from the approved HTML preview. Edit the markup here; styles live in /styles. */
 export default function BookPage() {
   return (
@@ -8,26 +8,28 @@ export default function BookPage() {
         <div className="bkl0">
           <nav className="crumb" aria-label="Breadcrumb"><a href="/">Home</a>{" / Book an appointment"}</nav>
           <span className="eye">Book or contact</span>
-          <h1>{"Book a visit in "}<em>under a minute</em>.</h1>
+          <h1>{"Book a visit with Dr. Chowdhry in "}<em>Mumbai</em></h1>
           <p className="lead">Choose a clinic, say what it is about, and pick a day. We turn it into a WhatsApp message for you to send. The clinic replies to confirm a time.</p>
           <div className="bkq">
-            <a className="bkqi" href={site.tel}><svg><use href="#i-call" /></svg><span><small>Call</small><b>+91 70219 47836</b></span></a>
+            <a className="bkqi" href={site.tel}><svg><use href="#i-call" /></svg><span><small>Call</small><b>{site.phone}</b></span></a>
             <a className="bkqi wa" data-t="an appointment" href="#book"><svg><use href="#i-wa" /></svg><span><small>WhatsApp</small><b>Message the clinic</b></span></a>
-            <a className="bkqi" href={site.mailto}><svg><use href="#i-chat" /></svg><span><small>Email, not for bookings</small><b>chowdhryjiten@gmail.com</b></span></a>
+            <a className="bkqi" href={site.mailto}><svg><use href="#i-chat" /></svg><span><small>Email, not for bookings</small><b>{site.email}</b></span></a>
 </div>
           <p className="bkn"><svg><use href="#i-lock" /></svg>Nothing you choose here is stored or sent anywhere until you press send in WhatsApp. Please do not share detailed medical information in the chat.</p>
 </div>
         <form className="bkf" id="book" aria-label="Appointment request">
-          <fieldset><legend><i>1</i>Which clinic?</legend><div className="bkcs"><label className="bkc"><input type="radio" name="clinic" value="Ruby Hospital, Bhandup West" data-days="1,2,3,4,5" data-end="20" defaultChecked />
+          <fieldset><legend><i>1</i>Which clinic?</legend><div className="bkcs"><label className="bkc"><input type="radio" name="clinic" value="Ruby Hospital, Bhandup West" data-days="1,2,3,4,5" data-end="18" defaultChecked />
                 <span className="bkcb"><b>Bhandup West</b><small>Ruby Hospital</small><em>Mon to Fri · 4 pm to 6 pm</em></span></label><label className="bkc"><input type="radio" name="clinic" value="Sigma Hospital, Mulund West" data-days="1,2,3,4,5" data-end="14" />
-                <span className="bkcb"><b>Mulund West</b><small>Sigma Hospital</small><em>Mon to Fri · 12 pm to 2 pm</em></span></label><label className="bkc"><input type="radio" name="clinic" value="Healing Touch clinic, Ghatkopar" data-days="2,3,4,5" data-end="20" />
-                <span className="bkcb"><b>Ghatkopar</b><small>Healing Touch clinic</small><em>Tue to Fri · 6 pm to 8 pm</em></span></label><label className="bkc"><input type="radio" name="clinic" value="Any clinic" data-days="1,2,3,4,5" data-end="20" /><span className="bkcb"><b>Any clinic</b><small>Whichever is sooner</small><em>The team will suggest</em></span></label></div></fieldset>
+                <span className="bkcb"><b>Mulund West</b><small>Sigma Hospital</small><em>Mon to Fri · 12 pm to 2 pm</em></span></label><label className="bkc"><input type="radio" name="clinic" value="Healing Touch Clinic, Ghatkopar" data-days="2,3,4,5" data-end="20" />
+                <span className="bkcb"><b>Ghatkopar</b><small>Healing Touch Clinic</small><em>Tue to Fri · 6 pm to 8 pm</em></span></label><label className="bkc"><input type="radio" name="clinic" value="Any clinic" data-days="1,2,3,4,5" data-end="20" /><span className="bkcb"><b>Any clinic</b><small>Whichever is sooner</small><em>The team will suggest</em></span></label></div></fieldset>
           <fieldset><legend><i>2</i>What is it about?</legend><div className="bkrs"><label className="bkr"><input type="radio" name="reason" value="Piles" defaultChecked /><span>Piles</span></label><label className="bkr"><input type="radio" name="reason" value="Fissure" /><span>Fissure</span></label><label className="bkr"><input type="radio" name="reason" value="Fistula" /><span>Fistula</span></label><label className="bkr"><input type="radio" name="reason" value="Pilonidal sinus" /><span>Pilonidal sinus</span></label><label className="bkr"><input type="radio" name="reason" value="Hernia" /><span>Hernia</span></label><label className="bkr"><input type="radio" name="reason" value="Gallstones" /><span>Gallstones</span></label><label className="bkr"><input type="radio" name="reason" value="Varicose veins" /><span>Varicose veins</span></label><label className="bkr"><input type="radio" name="reason" value="Diabetic foot" /><span>Diabetic foot</span></label><label className="bkr"><input type="radio" name="reason" value="Endoscopy" /><span>Endoscopy</span></label><label className="bkr"><input type="radio" name="reason" value="Something else" /><span>Something else</span></label></div></fieldset>
           <fieldset><legend><i>3</i>When suits you?</legend><div className="bkds" id="bkds" />
             <div className="bkt"><label className="bkr"><input type="radio" name="visit" value="First visit" defaultChecked /><span>First visit</span></label><label className="bkr"><input type="radio" name="visit" value="Follow up" /><span>Follow up</span></label></div></fieldset>
           <fieldset><legend><i>4</i>{"Your name "}<small>(optional)</small></legend><input className="bki" id="bkname" type="text" maxLength={60} autoComplete="name" placeholder="For example, Priya Shah" /></fieldset>
           <div className="bkp"><small>Your message</small><p id="bkmsg" /></div>
-          <a className="btn b1 bks" id="bksend" href="#book" target="_blank" rel="noopener"><svg><use href="#i-wa" /></svg>Send on WhatsApp</a>
+          <p className="bkc2">{"By sending, you agree that the clinic may use these details to arrange your visit. Read the "}<a href="/privacy">privacy policy</a>.</p>
+          <p className="bkerr" id="bkerr" role="alert" hidden>{"You seem to be offline. Your choices are still here. Check your internet and press send again, or call "}<a href={site.tel}>{site.phone}</a>.</p>
+          <a className="btn b1 bks" id="bksend" href={whatsappUrl("booking an appointment")} target="_blank" rel="noopener"><svg><use href="#i-wa" /></svg>Send on WhatsApp</a>
 </form>
 </div></section>
     <section className="band" id="next"><div className="wrap">
@@ -38,9 +40,9 @@ export default function BookPage() {
         <div className="rv" style={{ maxWidth: "720px", marginBottom: "30px" } as CSSProperties}><span className="eye">Clinics and hours</span><h2>{"Three places to "}<em>see him</em>.</h2><p className="lead">By appointment only. Hours can change on public holidays and surgery days, so please book first.</p></div>
         <div className="bkls"><article className="bkl rv" style={{ "--d": "0.00s" } as CSSProperties}><small className="eye">Bhandup West</small><h3>Ruby Hospital</h3><p>Arunodaya Tower, Jangal Mangal Road, Bhandup West, Mumbai 400078</p>
             <ul><li><b>Mon</b>4 pm to 6 pm</li><li><b>Tue</b>4 pm to 6 pm</li><li><b>Wed</b>4 pm to 6 pm</li><li><b>Thu</b>4 pm to 6 pm</li><li><b>Fri</b>4 pm to 6 pm</li></ul>
-            <div className="bkla"><a className="btn b2 sm" href={"https://www.google.com/maps/search/?api=1&query=Ruby+Hospital+Arunodaya+Tower,+Jangal+Mangal+Road,+Bhandup+West,+Mumbai+400078"} target="_blank" rel="noopener">Get directions</a><a className="btn b2 sm" href="/clinics#c-bhandup">Clinic details</a></div></article><article className="bkl rv" style={{ "--d": "0.08s" } as CSSProperties}><small className="eye">Mulund West</small><h3>Sigma Hospital</h3><p>Shankar Smruti Building, M. G. Road, Mulund West, Mumbai 400080</p>
+            <div className="bkla"><a className="btn b2 sm" href={"https://www.google.com/maps/search/?api=1&query=Ruby+Hospital+Arunodaya+Tower,+Jangal+Mangal+Road,+Bhandup+West,+Mumbai+400078"} target="_blank" rel="noopener">Get directions</a><a className="btn b2 sm" href="/clinics#c-bhandup">Clinic details</a></div></article><article className="bkl rv" style={{ "--d": "0.08s" } as CSSProperties}><small className="eye">Mulund West</small><h3>Sigma Hospital</h3><p>Shankar Smruti Building, MG Road, Mulund West, Mumbai 400080</p>
             <ul><li><b>Mon</b>12 pm to 2 pm</li><li><b>Tue</b>12 pm to 2 pm</li><li><b>Wed</b>12 pm to 2 pm</li><li><b>Thu</b>12 pm to 2 pm</li><li><b>Fri</b>12 pm to 2 pm</li></ul>
-            <div className="bkla"><a className="btn b2 sm" href={"https://www.google.com/maps/search/?api=1&query=Sigma+Hospital+Shankar+Smruti+Building,+M.+G.+Road,+Mulund+West,+Mumbai+400080"} target="_blank" rel="noopener">Get directions</a><a className="btn b2 sm" href="/clinics#c-mulund">Clinic details</a></div></article><article className="bkl rv" style={{ "--d": "0.16s" } as CSSProperties}><small className="eye">Ghatkopar</small><h3>Healing Touch clinic</h3><p>Bhaveshwar Plaza, LBS Marg, Ghatkopar, Mumbai 400086</p>
+            <div className="bkla"><a className="btn b2 sm" href={"https://www.google.com/maps/search/?api=1&query=Sigma+Hospital+Shankar+Smruti+Building,+MG+Road,+Mulund+West,+Mumbai+400080"} target="_blank" rel="noopener">Get directions</a><a className="btn b2 sm" href="/clinics#c-mulund">Clinic details</a></div></article><article className="bkl rv" style={{ "--d": "0.16s" } as CSSProperties}><small className="eye">Ghatkopar</small><h3>Healing Touch Clinic</h3><p>Shop 9A, Bhaveshwar Plaza, LBS Marg, Ghatkopar West, Mumbai 400086</p>
             <ul><li><b>Tue</b>6 pm to 8 pm</li><li><b>Wed</b>6 pm to 8 pm</li><li><b>Thu</b>6 pm to 8 pm</li><li><b>Fri</b>6 pm to 8 pm</li></ul>
             <div className="bkla"><a className="btn b2 sm" href={"https://www.google.com/maps/search/?api=1&query=Healing+Touch+clinic+Bhaveshwar+Plaza,+LBS+Marg,+Ghatkopar,+Mumbai+400086"} target="_blank" rel="noopener">Get directions</a><a className="btn b2 sm" href="/clinics#c-ghatkopar">Clinic details</a></div></article></div>
 </div></section>

@@ -30,6 +30,16 @@ const save=x=>{try{localStorage.setItem('ck',JSON.stringify({a:x,t:Date.now()}))
 const open=s=>{a.checked=!!(v&&v.a);b.classList.add('on');b.classList.toggle('st',!!s);st.textContent=s?'Save choices':'Settings'};
 b.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.ck){v={a:t.dataset.ck==='1'};save(v.a)}else if(t===st){if(b.classList.contains('st')){v={a:a.checked};save(v.a)}else open(1)}});
 document.addEventListener('click',e=>{if(e.target.closest('[data-cko]')){e.preventDefault();open(1)}});
-if(!v)setTimeout(()=>open(0),900);else if(v.a)load()})();
+/* ask once the visitor starts reading, so nothing covers the page on load */
+if(!v){const ask=()=>{if(scrollY<240)return;removeEventListener('scroll',ask);if(!v&&!b.classList.contains('on'))open(0)};addEventListener('scroll',ask,{passive:true})}else if(v.a)load()})();
+
+/* contact events for gtag or the dataLayer, and the page name in each WhatsApp message */
+(()=>{const names={'/':'Home','/doctor':'Doctor profile'},page=names[path]||document.title.split(' | ')[0];
+const track=(event,el)=>{const data={page_path:location.pathname,link_text:(el.textContent||'').trim().slice(0,60)};if(typeof window.gtag==='function')window.gtag('event',event,data);else(window.dataLayer=window.dataLayer||[]).push({event,...data})};
+const onClick=e=>{if(e.type==='auxclick'&&e.button!==1)return;const a=e.target instanceof Element&&e.target.closest('a[href]');if(!a)return;const h=a.href;
+ if(h.startsWith('https://wa.me/')){const u=new URL(h),t=u.searchParams.get('text')||'';if(!t.includes('\nPage: '))a.href=`${u.origin}${u.pathname}?text=${encodeURIComponent(`${t}\nPage: ${page}`)}`;if(a.id!=='bksend')track('click_whatsapp',a);else if(navigator.onLine)track('form_submit',a)}
+ else if(h.startsWith('tel:')){if(!/^tel:1\d\d$/.test(h))track('click_call',a)}
+ else if(a.origin===location.origin&&a.pathname==='/book'&&path!=='/book')track('book_click',a)};
+document.addEventListener('click',onClick,true);document.addEventListener('auxclick',onClick,true)})();
 
 }

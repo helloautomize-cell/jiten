@@ -30,8 +30,14 @@ export async function GET(req: Request) {
   if (!isIndexable) {
     return NextResponse.json({
       skipped: "indexing is disabled for this deployment; nothing submitted",
-      hint: "enable indexing at launch and this route starts submitting with no code change",
+      hint: "this route submits only from an indexable production build",
     });
+  }
+
+  // The domain must be served by this project before anything is submitted for it.
+  const keyFile = await fetch(`${SITE_URL}/${INDEXNOW_KEY}.txt`, { cache: "no-store" }).then((r) => (r.ok ? r.text() : "")).catch(() => "");
+  if (keyFile.trim() !== INDEXNOW_KEY) {
+    return NextResponse.json({ skipped: "the key file is not live on the main domain yet; nothing submitted" });
   }
 
   const host = new URL(SITE_URL).host;

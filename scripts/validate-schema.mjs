@@ -24,7 +24,7 @@ function decodeEntities(s) {
 
 // Visible-FAQ extraction: a small state machine over the HTML that only collects
 // details/summary/p accordions inside class="fq" containers. Regexes across tag
-// boundaries are not trustworthy here — the header drawer also uses <details>.
+// boundaries are not trustworthy here; the header drawer also uses <details>.
 function visibleFaqs(html) {
   const pairs = [];
   const clean = (t) => decodeEntities(t.replace(/<[^>]+>/g, "").replace(/\s+/g, " ")).trim();
@@ -75,9 +75,8 @@ function walkEmpty(value, path, out) {
   }
 }
 
-const fs = await import("node:fs");
-const routeSrc = fs.readFileSync(new URL("../lib/routes.ts", import.meta.url), "utf8");
-const routeList = [...routeSrc.matchAll(/"(\/[^"]*)"/g)].map((m) => m[1]);
+// Route list comes from the sitemap the server sends.
+const routeList = [...(await get("/sitemap.xml")).text.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
 
 for (const route of routeList) {
   const { status, text } = await get(route);

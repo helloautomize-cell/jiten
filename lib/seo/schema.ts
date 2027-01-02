@@ -1,7 +1,11 @@
-import { site } from "../site-config";
+import { doctorFacts, site } from "../site-config";
 import { abs, SITE_URL } from "./url";
 import { treatmentBySlug, treatments } from "@/content/seo/treatments";
 import { clinicsFaqs, firstVisitFaqs } from "@/content/seo/faqs";
+import { coreMeta, coreTitle } from "@/content/seo/core-meta";
+import { answerArticles, answerPath } from "@/content/seo/answers";
+import { homeFaqs } from "@/content/seo/home";
+import { videos } from "@/content/seo/videos";
 import type { PageFaq } from "@/content/seo/faqs";
 
 export const IDS = {
@@ -13,7 +17,7 @@ export const IDS = {
   clinicGhatkopar: `${SITE_URL}/#clinic-ghatkopar`,
 } as const;
 
-const PORTRAIT = abs("/img/dr-portrait.jpg");
+const PORTRAIT = abs(site.doctor.image);
 const LOGO = abs("/icons/icon-512.png");
 
 const ref = (id: string) => ({ "@id": id });
@@ -25,12 +29,17 @@ export function graph(...nodes: (object | null | undefined | false)[]): object {
   };
 }
 
-const AREA_SERVED = [
-  { "@type": "City", name: "Mumbai" },
-  { "@type": "City", name: "Thane" },
-  { "@type": "City", name: "Navi Mumbai" },
-  { "@type": "State", name: "Maharashtra" },
-];
+const AREA_SERVED = site.areasServed.map((name) => ({ "@type": "Place", name }));
+
+const portraitNode = {
+  "@type": "ImageObject",
+  "@id": `${SITE_URL}/#doctor-photo`,
+  url: PORTRAIT,
+  contentUrl: PORTRAIT,
+  width: site.doctor.imageWidth,
+  height: site.doctor.imageHeight,
+  caption: `${site.doctor.name}, ${site.doctor.jobTitle}`,
+};
 
 // ── site-wide entities ───────────────────────────────────────────────────────
 
@@ -54,12 +63,13 @@ export function practiceNode(): object {
     url: `${SITE_URL}/`,
     logo: { "@type": "ImageObject", url: LOGO },
     image: LOGO,
-    description:
-      "Surgical practice of Dr. Jiten Chowdhry: general, laparoscopic and laser proctology surgery consultations in Mulund, Bhandup and Ghatkopar, Mumbai.",
-    medicalSpecialty: ["Surgical", "Gastroenterologic"],
+    description: "Healing Touch clinics of Dr. Jiten Chowdhry in Bhandup, Mulund and Ghatkopar, Mumbai.",
+    telephone: site.phone,
+    email: site.email,
+    medicalSpecialty: site.doctor.medicalSpecialties,
     areaServed: AREA_SERVED,
-    isAcceptingNewPatients: true,
     founder: ref(IDS.doctor),
+    subOrganization: [ref(IDS.clinicBhandup), ref(IDS.clinicMulund), ref(IDS.clinicGhatkopar)],
   };
 }
 
@@ -84,13 +94,12 @@ export function clinicNodes(): object[] {
     "@type": c.kind === "hospital" ? "Hospital" : "MedicalClinic",
     "@id": idByClinic[c.id],
     name: c.name,
-    description:
-      (c.relationship === "owner-director"
-        ? `${c.name}, ${c.area}: NABH-accredited hospital where ${site.doctor.name} is owner and director, and consults.`
-        : `${c.name}, ${c.area}: Dr. Chowdhry's own clinic (Arogyam Healing Touch, established ${"founded" in c && c.founded ? c.founded : ""}).`) +
-      ("services" in c && c.services && c.services.length
-        ? ` Consultations, in-clinic procedures, day-care surgery and endoscopy are available here.`
-        : ""),
+    description: `${c.name}, ${c.area}. ${site.doctor.name} consults here, ${c.hoursText}.`,
+    url: `${abs("/clinics")}#c-${c.id}`,
+    telephone: site.phone,
+    medicalSpecialty: site.doctor.medicalSpecialties,
+    areaServed: AREA_SERVED,
+    parentOrganization: ref(IDS.practice),
     address: clinicAddress(c),
     ...(c.geo
       ? { geo: { "@type": "GeoCoordinates", latitude: c.geo.lat, longitude: c.geo.lng } }
@@ -107,7 +116,6 @@ export function clinicNodes(): object[] {
           },
         }
       : {}),
-    ...("founded" in c && c.founded ? { foundingDate: c.founded } : {}),
     ...("amenities" in c && c.amenities
       ? {
           amenityFeature: c.amenities.map((a) => ({
@@ -117,87 +125,61 @@ export function clinicNodes(): object[] {
           })),
         }
       : {}),
-    ...(c.id === "ghatkopar" ? { url: abs("/clinics"), parentOrganization: ref(IDS.practice) } : {}),
   }));
 }
 
-// standard documented expansions of the fellowship abbreviations (client to correct if any differ)
-const FELLOWSHIP_EXPANSIONS: Record<string, string> = {
-  FAIS: "Fellow of the Association of Surgeons of India",
-  FMAS: "Fellowship in Minimal Access Surgery",
-  DLS: "Diploma in Laparoscopic Surgery",
-  "FICS (USA)": "Fellow of the International College of Surgeons (USA)",
-  FISCP: "Fellow of the International Society of Coloproctology",
-  FIAGES: "Fellow of the Indian Association of Gastrointestinal Endo Surgeons",
-  "FALS (Hernia)": "Fellowship in Advanced Laparoscopic Surgery (Hernia)",
-  EFIAGES: "Endoscopic Fellowship of the Indian Association of Gastrointestinal Endo Surgeons",
-};
+const IMS_BHU = { "@type": "CollegeOrUniversity", name: site.doctor.degreeCollege };
+const COUNCIL = { "@type": "Organization", name: site.doctor.registrationCouncil };
+const credential = (credentialCategory: string, name: string, recognizedBy?: object) => ({
+  "@type": "EducationalOccupationalCredential",
+  credentialCategory,
+  name,
+  ...(recognizedBy ? { recognizedBy } : {}),
+});
 
-export function personNode(): object {
+/** One record for the doctor, typed as the person and as the physician listing. */
+export function doctorNode(): object {
+  const d = site.doctor;
   return {
-    "@type": "Person",
+    "@type": ["Person", "Physician"],
     "@id": IDS.doctor,
-    name: site.doctor.name,
+    name: d.name,
     honorificPrefix: "Dr.",
-    honorificSuffix: "MBBS, MS (General Surgery), " + site.doctor.fellowships.join(", "),
-    jobTitle: site.doctor.jobTitle,
-    description:
-      "Dr. Jiten Chowdhry is a general, laparoscopic and laser proctology surgeon consulting in Mulund, Bhandup and Ghatkopar, Mumbai. MBBS and MS (General Surgery, 1998) from the Institute of Medical Sciences, Banaras Hindu University, with 28 years of specialist experience. Owner and director of Ruby Hospital (Bhandup West) and Sigma Hospital (Mulund West), and Treasurer of the International Society of Coloproctology (previously its Vice President). Maharashtra Medical Council registration no. 31744.",
-    image: PORTRAIT,
-    url: abs("/doctor"),
+    honorificSuffix: d.qualifications,
+    jobTitle: d.jobTitle,
+    description: doctorFacts()[0],
+    image: portraitNode,
+    url: abs(d.profilePath),
+    telephone: site.phone,
+    email: site.email,
+    address: site.clinics.map(clinicAddress),
+    areaServed: AREA_SERVED,
+    medicalSpecialty: d.medicalSpecialties,
     identifier: {
       "@type": "PropertyValue",
-      propertyID: "Maharashtra Medical Council registration",
-      value: site.doctor.regNo,
+      propertyID: `${d.registrationCouncil} registration number`,
+      value: d.regNo,
     },
-    knowsAbout: site.doctor.topics,
-    alumniOf: {
-      "@type": "CollegeOrUniversity",
-      name: "Institute of Medical Sciences, Banaras Hindu University",
-    },
+    knowsAbout: d.topics,
+    knowsLanguage: d.languages,
+    alumniOf: IMS_BHU,
     hasCredential: [
-      {
-        "@type": "EducationalOccupationalCredential",
-        credentialCategory: "degree",
-        name: "MS (General Surgery)",
-        recognizedBy: {
-          "@type": "CollegeOrUniversity",
-          name: "Institute of Medical Sciences, Banaras Hindu University",
-        },
-      },
-      {
-        "@type": "EducationalOccupationalCredential",
-        credentialCategory: "degree",
-        name: "MBBS",
-        recognizedBy: {
-          "@type": "CollegeOrUniversity",
-          name: "Institute of Medical Sciences, Banaras Hindu University",
-        },
-      },
-      {
-        "@type": "EducationalOccupationalCredential",
-        credentialCategory: "Medical registration",
-        name: `Maharashtra Medical Council registration no. ${site.doctor.regNo}`,
-        recognizedBy: { "@type": "Organization", name: "Maharashtra Medical Council" },
-      },
-      ...site.doctor.fellowships.map((f) => ({
-        "@type": "EducationalOccupationalCredential",
-        credentialCategory: "fellowship",
-        name: FELLOWSHIP_EXPANSIONS[f] ? `${f} — ${FELLOWSHIP_EXPANSIONS[f]}` : f,
-      })),
+      credential("degree", "MS (General Surgery)", IMS_BHU),
+      credential("degree", "MBBS", IMS_BHU),
+      credential("Medical registration", `Reg. no. ${d.regNo}`, COUNCIL),
+      ...d.fellowships.map((f) => credential(f.short === "DLS" ? "diploma" : "fellowship", `${f.short}: ${f.name}`)),
     ],
-    memberOf: site.doctor.memberships.map((m) => ({
-      "@type": "Organization",
-      name: m,
-    })),
-    award: site.doctor.awards.map((a) => `${a.name} (${a.year})`),
-    ...(site.profiles.practo ? { sameAs: [site.profiles.practo] } : {}),
+    memberOf: d.memberships.map((name) => ({ "@type": "Organization", name })),
+    award: d.awards.map((a) => `${a.name}, ${a.by}, ${a.year}`),
+    worksFor: ref(IDS.practice),
     workLocation: [ref(IDS.clinicBhandup), ref(IDS.clinicMulund), ref(IDS.clinicGhatkopar)],
+    hospitalAffiliation: [ref(IDS.clinicBhandup), ref(IDS.clinicMulund)],
+    ...(site.profiles.practo ? { sameAs: [site.profiles.practo] } : {}),
   };
 }
 
 export function siteWideGraph(): object {
-  return graph(websiteNode(), practiceNode(), personNode(), ...clinicNodes());
+  return graph(websiteNode(), practiceNode(), doctorNode(), ...clinicNodes());
 }
 
 // ── page-level builders ──────────────────────────────────────────────────────
@@ -323,15 +305,14 @@ export function treatmentGraph(slug: string): object {
   if (!entry) return graph();
   const url = abs(entry.path);
   const crumb = TREATMENT_CRUMB[slug] ?? entry.aboutName;
-  const title = `${crumb === "Endoscopy" ? "Endoscopy and colonoscopy" : entry.aboutType === "MedicalCondition" ? `${crumb} treatment` : crumb} in Mumbai`;
   const about = treatmentTypeNode(entry);
   const medicalPage = {
     "@type": "MedicalWebPage",
     "@id": `${url}#webpage`,
     url,
-    name: `${title} | Dr. Jiten Chowdhry`,
+    name: coreTitle(entry.path),
     headline: entry.aboutName,
-    description: entry.summary,
+    description: coreMeta[entry.path].description,
     image: abs(`/og/${slug}`),
     inLanguage: "en-IN",
     isPartOf: ref(IDS.website),
@@ -373,11 +354,11 @@ export function homeGraph(): object {
   return graph(
     webpageNode({
       url,
-      name: "Dr. Jiten Chowdhry | General surgeon in Mumbai",
-      description:
-        "General, laparoscopic and laser proctology surgeon in Mumbai. Consult Dr. Jiten Chowdhry in Mulund, Bhandup or Ghatkopar, with booking by WhatsApp.",
+      name: coreTitle("/"),
+      description: coreMeta["/"].description,
       extra: {
         about: ref(IDS.practice),
+        primaryImageOfPage: ref(`${SITE_URL}/#doctor-photo`),
         mainEntity: {
           "@type": "ItemList",
           itemListElement: treatmentItems().map((item, index) => ({
@@ -389,15 +370,15 @@ export function homeGraph(): object {
         },
       },
     }),
+    faqNode(url, homeFaqs),
   );
 }
 
 export function treatmentsHubGraph(): object {
   return collectionGraph({
     path: "/treatments",
-    name: "Treatments | Dr. Jiten Chowdhry, surgeon in Mumbai",
-    description:
-      "Plain language guides to piles, fissure, fistula, hernia, gallstones, appendix, leg veins and other conditions treated by Dr. Chowdhry.",
+    name: coreTitle("/treatments"),
+    description: coreMeta["/treatments"].description,
     items: treatmentItems(),
     crumb: "Treatments",
   });
@@ -406,9 +387,9 @@ export function treatmentsHubGraph(): object {
 export function guidesHubGraph(): object {
   return collectionGraph({
     path: "/guides",
-    name: "Patient guides | Dr. Jiten Chowdhry",
-    description:
-      "Careful plain language reads on surgical conditions, treatment choices and recovery, checked against current medical guidance.",
+    name: coreTitle("/guides"),
+    description: coreMeta["/guides"].description,
+    items: answerArticles.map((a) => ({ name: a.title, url: abs(answerPath(a.slug)) })),
     crumb: "Patient guides",
   });
 }
@@ -416,9 +397,8 @@ export function guidesHubGraph(): object {
 export function clinicsGraph(): object {
   return faqWebpageGraph({
     path: "/clinics",
-    name: "Mulund, Bhandup and Ghatkopar clinics | Dr. Jiten Chowdhry",
-    description:
-      "Dr. Chowdhry consults in Mulund, Bhandup and Ghatkopar. Compare locations, directions and consultation notes before booking on WhatsApp.",
+    name: coreTitle("/clinics"),
+    description: coreMeta["/clinics"].description,
     faqs: clinicsFaqs,
     crumb: "Clinics",
     type: "CollectionPage",
@@ -431,12 +411,30 @@ export function clinicsGraph(): object {
 export function firstVisitGraph(): object {
   return faqWebpageGraph({
     path: "/first-visit",
-    name: "Your first visit | Dr. Jiten Chowdhry",
-    description:
-      "Know what happens at your first consultation, from history and examination to tests, treatment choices and clear next steps.",
+    name: coreTitle("/first-visit"),
+    description: coreMeta["/first-visit"].description,
     faqs: firstVisitFaqs,
     crumb: "Your first visit",
   });
+}
+
+function videoNodes(): object[] {
+  return videos.flatMap((v) =>
+    v.uploadDate
+      ? [{
+          "@type": "VideoObject",
+          "@id": `${abs("/doctor")}#video-${v.id}`,
+          name: v.title,
+          description: v.description,
+          thumbnailUrl: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`,
+          uploadDate: v.uploadDate,
+          duration: v.duration,
+          url: `https://www.youtube.com/watch?v=${v.id}`,
+          embedUrl: `https://www.youtube.com/embed/${v.id}`,
+          about: ref(IDS.doctor),
+        }]
+      : [],
+  );
 }
 
 export function profileGraph(): object {
@@ -444,12 +442,16 @@ export function profileGraph(): object {
   return graph(
     webpageNode({
       url,
-      name: "About Dr. Jiten Chowdhry, surgeon in Mumbai",
+      name: coreTitle("/doctor"),
       type: "ProfilePage",
-      description:
-        "Learn about Dr. Jiten Chowdhry, MS in General Surgery from IMS BHU, his training, teaching, publications and surgical practice across Mumbai.",
-      extra: { mainEntity: ref(IDS.doctor), about: ref(IDS.doctor) },
+      description: coreMeta["/doctor"].description,
+      extra: {
+        mainEntity: ref(IDS.doctor),
+        about: ref(IDS.doctor),
+        primaryImageOfPage: ref(`${SITE_URL}/#doctor-photo`),
+      },
     }),
+    ...videoNodes(),
     breadcrumbNode(url, [
       { name: "Home", url: abs("/") },
       { name: "Dr. Jiten Chowdhry" },
@@ -514,6 +516,8 @@ export function answerArticleGraph(opts: {
   title: string;
   description: string;
   publishedAt: string;
+  updatedAt?: string;
+  reviewedOn?: string;
   faqs: PageFaq[];
   references: string[];
   about?: string;
@@ -528,11 +532,12 @@ export function answerArticleGraph(opts: {
       type: "MedicalWebPage",
       extra: {
         about: { "@type": opts.aboutType ?? "MedicalCondition", name: opts.about ?? "Haemorrhoids (piles)" },
+        publisher: ref(IDS.practice),
         author: { "@id": IDS.doctor },
         reviewedBy: { "@id": IDS.doctor },
         datePublished: opts.publishedAt,
-        dateModified: opts.publishedAt,
-        lastReviewed: opts.publishedAt,
+        dateModified: opts.updatedAt ?? opts.publishedAt,
+        ...(opts.reviewedOn ? { lastReviewed: opts.reviewedOn } : {}),
         ...(opts.references.length ? { citation: opts.references } : {}),
       },
     }),

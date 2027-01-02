@@ -47,6 +47,8 @@ export default async function Page({ params }: { params: Params }) {
         title: article.h1,
         description: article.description,
         publishedAt: article.publishedAt,
+        updatedAt: article.updatedAt,
+        reviewedOn: article.reviewedOn,
         faqs,
         references,
         about: article.schemaAbout,

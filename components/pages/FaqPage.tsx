@@ -8,8 +8,8 @@ export default function FaqPage() {
     <section className="th fh" id="th"><div className="wrap">
         <nav className="crumb" aria-label="Breadcrumb"><a href="/">Home</a>{" / Questions"}</nav>
         <span className="eye">Patient questions</span>
-        <h1><span className="ln2"><i>{"Asked in the clinic, "}</i></span><span className="ln2"><i>{"answered "}<em>here</em>.</i></span></h1>
-        <p className="lead">{"Real questions patients ask Dr. Chowdhry, answered in plain language. Every answer is medically reviewed and matches what you will find on the treatment pages. "}{faqCount}{" questions across "}{faqGroups.length}{" topics."}</p>
+        <h1><span className="ln2"><i>{"Patient questions,"}</i></span>{" "}<span className="ln2"><i>{"answered by a "}<em>surgeon</em></i></span></h1>
+        <p className="lead">{"Real questions patients ask Dr. Chowdhry, answered in simple words. Every answer is medically reviewed and matches the treatment pages. "}{faqCount}{" questions across "}{faqGroups.length}{" topics."}</p>
         <label className="fsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2" /><path d="M16.5 16.5L21 21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg><input id="fq-q" type="search" placeholder="Search the questions, like blood or laser or parking" aria-label="Search the questions" /></label>
 </div></section>
     <div className="fchipbar"><div className="wrap"><nav className="fchips" aria-label="Jump to a topic">{faqGroups.map((g) => (
@@ -32,7 +32,7 @@ export default function FaqPage() {
         <p className="fnone" id="fnone" hidden>No questions match that search. Try a simpler word, or ask on WhatsApp.</p>
 </div></section>
     <section className="band alt"><div className="wrap">
-        <div className="fwarn rv"><b>When not to wait for an answer online.</b>{" Go to an emergency department or call 108 or 112 straight away for heavy bleeding that does not stop, severe or worsening tummy pain, a high fever with shaking chills, a painful hard purple lump at the back passage, or a wound on a diabetic foot that turns black or smells foul."}</div>
+        <div className="fwarn rv"><b>When not to wait for an answer online.</b>{" Go to an emergency department or call 108 or 112 straight away for heavy bleeding that does not stop, severe or worsening tummy pain, or a high fever with shaking chills. Do the same for a painful hard purple lump at the back passage, or a wound on a diabetic foot that turns black or smells foul."}</div>
         <div className="fnote rv"><b>About these answers.</b>{" They are general information, not personal medical advice, and they cannot replace an examination. Each answer is reviewed by Dr. Chowdhry and kept in step with the treatment pages. If your situation feels different, ask in the consultation, not in the chat."}<a href="/editorial-policy">How this content is reviewed<svg><use href="#i-arrow" /></svg></a></div>
 </div></section>
     <section className="dark cta" id="cta">

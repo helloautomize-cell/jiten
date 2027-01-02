@@ -5,9 +5,8 @@ import "@/styles/treatment-base.css";
 import "@/styles/pages/not-found.css";
 
 export const metadata: Metadata = {
-  title: "Page not found | Dr. Jiten Chowdhry",
+  title: "Page not found",
   description: "The link may be old, from one of the earlier clinic websites. Here are the places most people are looking for.",
-  
 };
 
 export default function NotFound() {

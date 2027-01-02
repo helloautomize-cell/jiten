@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && node scripts/check-indexing.mjs",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "validate:seo": "node scripts/validate-seo.mjs",

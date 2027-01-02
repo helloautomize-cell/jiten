@@ -20,6 +20,9 @@ const nextConfig: NextConfig = {
       .map((r) => ({ source: r.source, has: [{ type: "host" as const, value: OTHER_HOSTS[r.host] }], destination: `${site.url}${r.destination}`, permanent: true }));
     const catchAll = Object.values(OTHER_HOSTS).map((value) => ({ source: "/:path*", has: [{ type: "host" as const, value }], destination: `${site.url}/`, permanent: true }));
     return [
+      { source: "/img/dr-portrait.jpg", destination: site.doctor.image, permanent: true },
+      { source: "/img/dr-smile.jpg", destination: site.doctor.image, permanent: true },
+      { source: "/img/:name.jpg", destination: "/img/:name.webp", permanent: true },
       { source: "/index.html", destination: "/", permanent: true },
       { source: "/:slug.html", destination: "/:slug", permanent: true },
       ...own,
@@ -28,12 +31,16 @@ const nextConfig: NextConfig = {
     ];
   },
   async headers() {
-    return [{ source: "/(.*)", headers: [
-      { key: "X-Content-Type-Options", value: "nosniff" },
-      { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-      { key: "X-Frame-Options", value: "SAMEORIGIN" },
-      { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
-    ] }];
+    return [
+      { source: "/(.*)", has: [{ type: "host" as const, value: ".*\\.vercel\\.app" }], headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
+      { source: "/img/(.*)", headers: [{ key: "Cache-Control", value: "public, max-age=2592000" }] },
+      { source: "/(.*)", headers: [
+        { key: "X-Content-Type-Options", value: "nosniff" },
+        { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+        { key: "X-Frame-Options", value: "SAMEORIGIN" },
+        { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+      ] },
+    ];
   },
 };
 

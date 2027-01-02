@@ -10,6 +10,10 @@ export type AnswerArticle = {
   schemaAbout?: string;
   schemaAboutType?: "MedicalCondition" | "MedicalProcedure";
   related?: string[];
+  /** Date the doctor reviewed the page (YYYY-MM-DD). Shown only when set. */
+  reviewedOn?: string;
+  /** Date of the last content change, if later than publishedAt. */
+  updatedAt?: string;
 };
 
 export const answerArticles: AnswerArticle[] = [
@@ -382,4 +386,27 @@ export function formatAnswerDate(date: string): string {
   const [year, month, day] = date.split("-").map(Number);
   const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   return `${day} ${months[month - 1]} ${year}`;
+}
+
+/** Treatment page that matches each answer category. Categories without a treatment page are left out. */
+const CATEGORY_TREATMENT: Record<string, { slug: string; label: string }> = {
+  Piles: { slug: "piles", label: "Piles treatment in Mumbai" },
+  Fissure: { slug: "fissure", label: "Anal fissure treatment in Mumbai" },
+  "Fissure and fistula": { slug: "piles", label: "Piles treatment in Mumbai" },
+  Fistula: { slug: "fistula", label: "Anal fistula treatment in Mumbai" },
+  "Pilonidal sinus": { slug: "pilonidal-sinus", label: "Pilonidal sinus treatment in Mumbai" },
+  Hernia: { slug: "hernia", label: "Hernia repair surgery in Mumbai" },
+  "Varicose veins": { slug: "varicose-veins", label: "Varicose veins treatment in Mumbai" },
+  Endoscopy: { slug: "endoscopy", label: "Endoscopy and colonoscopy in Mumbai" },
+  "Digestive care": { slug: "endoscopy", label: "Endoscopy and colonoscopy in Mumbai" },
+  "Laparoscopic surgery": { slug: "gallstones", label: "Gallstones treatment in Mumbai" },
+  "Scarless surgery": { slug: "gallstones", label: "Gallstones treatment in Mumbai" },
+};
+
+export function relatedTreatment(article: AnswerArticle): { slug: string; label: string } | undefined {
+  return CATEGORY_TREATMENT[article.category];
+}
+
+export function answersForTreatment(slug: string): AnswerArticle[] {
+  return answerArticles.filter((article) => relatedTreatment(article)?.slug === slug);
 }

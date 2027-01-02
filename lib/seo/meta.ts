@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { site } from "../site-config";
 import { isIndexable } from "./indexing";
 import { abs } from "./url";
+import { coreMeta } from "@/content/seo/core-meta";
 
 const SUFFIX = " | Dr. Jiten Chowdhry";
 const TITLE_MAX = 60;
@@ -66,6 +67,8 @@ type PageMetadataInput = {
   noindex?: boolean;
   image?: string;
   imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
 };
 
 export function pageMetadata({
@@ -76,6 +79,8 @@ export function pageMetadata({
   noindex = false,
   image,
   imageAlt,
+  imageWidth = 1200,
+  imageHeight = 630,
 }: PageMetadataInput): Metadata {
   const fittedDescription = fitDescription(description);
   const socialTitle = renderedTitle(title);
@@ -99,8 +104,8 @@ export function pageMetadata({
       images: [
         {
           url: absoluteImage,
-          width: 1200,
-          height: 630,
+          width: imageWidth,
+          height: imageHeight,
           alt: imageAlt ?? socialTitle,
         },
       ],
@@ -109,7 +114,7 @@ export function pageMetadata({
       card: "summary_large_image",
       title: socialTitle,
       description: fittedDescription,
-      images: [absoluteImage],
+      images: [{ url: absoluteImage, alt: imageAlt ?? socialTitle }],
     },
     robots: !isIndexable
       ? "noindex,nofollow"
@@ -123,4 +128,17 @@ export function pageMetadata({
             "max-video-preview": -1,
           },
   };
+}
+
+/** Metadata for a core page. Words come from content/seo/core-meta.ts; the doctor page shares the official photo. */
+export function corePageMetadata(path: string): Metadata {
+  const entry = coreMeta[path];
+  return pageMetadata({
+    path,
+    title: entry.absolute ? { absolute: entry.title } : entry.title,
+    description: entry.description,
+    ...(path === site.doctor.profilePath
+      ? { image: site.doctor.image, imageAlt: site.doctor.imageAlt, imageWidth: site.doctor.imageWidth, imageHeight: site.doctor.imageHeight }
+      : {}),
+  });
 }

@@ -7,10 +7,10 @@ export default function AnswersPage() {
       <section className="th answers-hero" id="th">
         <div className="wrap">
           <nav className="crumb" aria-label="Breadcrumb"><a href="/">Home</a>{" / Answers"}</nav>
-          <div className="mast"><span>Answer pages</span><span>Written for patients, reviewed by a surgeon</span><span>December 2026</span></div>
-          <h1 className="ans-title"><span className="ln2"><i>{"The "}<em>Answers</em>.</i></span></h1>
+          <div className="mast"><span>Answer pages</span><span>Written for patients, reviewed by a surgeon</span><span>Updated January 2027</span></div>
+          <h1 className="ans-title"><span className="ln2"><i>{"Answers about piles,"}</i></span>{" "}<span className="ln2"><i>{"hernia and "}<em>surgery</em></i></span></h1>
           <div className="gsub">
-            <p className="lead">Straight answers to the questions patients ask about piles, fissure, fistula, pilonidal sinus, hernia, laparoscopic surgery, endoscopy, varicose veins, breast and thyroid conditions, and oral lesions: cost, symptoms, laser, recovery and home care. Each page is written in plain language and medically reviewed by Dr. Chowdhry.</p>
+            <p className="lead">Straight answers to the questions patients ask about piles, fissure, fistula, pilonidal sinus, hernia, laparoscopic surgery, endoscopy, varicose veins, breast and thyroid conditions, and oral lesions: cost, symptoms, laser, recovery and home care. Each page is written in plain language and reviewed by Dr. Chowdhry.</p>
             <label className="gsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2" /><path d="M16.5 16.5L21 21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg><input id="aq" type="search" placeholder="Search the answers" aria-label="Search the answers" /></label>
           </div>
         </div>
@@ -19,7 +19,7 @@ export default function AnswersPage() {
       <section className="band answers-list" style={{ paddingTop: "38px" } as CSSProperties}>
         <div className="wrap">
           <div className="sh">
-            <div><span className="eye">Patient questions</span><h2>{"Thirty questions, answered "}<em>carefully</em>.</h2></div>
+            <div><span className="eye">Patient questions</span><h2>{"Answers to common "}<em>questions</em></h2></div>
             <p>Start with the question closest to your own. The pages cross-link where one answer depends on another.</p>
           </div>
           <div className="ansgrid" id="ansgrid">
